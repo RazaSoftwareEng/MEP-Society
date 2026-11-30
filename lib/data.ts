@@ -1,0 +1,136 @@
+// Placeholder content for the MEP Society website.
+// Replace names, dates and contact details with the society's real information.
+
+export const site = {
+  name: "MEP Society",
+  tagline: "Forum for Professional Development and Networking",
+  pillars: ["Connect", "Transition", "Sustain"],
+  phone: "+92 323 0045613",
+  phoneHref: "tel:+923230045613",
+  whatsappHref: "https://wa.me/923230045613?text=Hello%20MEP%20Society%2C%20I%20would%20like%20to%20know%20more.",
+  email: "info@mep.org.pk",
+  address: "Plot 797, G4, Johar Town, Lahore — ASHRAE CPC Steps Learning Center",
+  socials: {
+    facebook: "#",
+    linkedin: "#",
+    youtube: "#",
+    instagram: "#",
+  },
+};
+
+export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+
+export const navItems: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "About",
+    href: "/about",
+    children: [
+      { label: "Who We Are", href: "/about" },
+      { label: "Board of Governors", href: "/board" },
+      { label: "Our History", href: "/about#history" },
+    ],
+  },
+  {
+    label: "Activities",
+    href: "/events",
+    children: [
+      { label: "Events & Activities", href: "/events" },
+      { label: "News & Updates", href: "/news" },
+    ],
+  },
+  { label: "Membership", href: "/membership" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const announcements = [
+  "UPCOMING: MEP Connect Summit 2027 — 18–19 February 2027, Expo Centre Lahore",
+  "Full-Day Training: HVAC Load Calculation & Duct Design — 12 December 2026",
+  "Membership renewals for 2027 are now open",
+  "Call for papers: MEP Journal Issue 09 — submissions close 15 January 2027",
+];
+
+export const milestones = [
+  { year: "2015", text: "MEP Society founded by a group of practising engineers" },
+  { year: "2017", text: "First annual MEP technical seminar held" },
+  { year: "2019", text: "Launch of the quarterly MEP Journal" },
+  { year: "2021", text: "Student chapters started at partner universities" },
+  { year: "2023", text: "Green Buildings & Energy Transition forum" },
+  { year: "2026", text: "1,500+ members across the region" },
+];
+
+export type EventCategory = "Seminar" | "Training" | "Webinar" | "Site Visit" | "Conference";
+
+export type EventItem = {
+  day: string;
+  month: string;
+  title: string;
+  category: EventCategory;
+  location: string;
+  time: string;
+  upcoming: boolean;
+};
+
+export const events: EventItem[] = [
+  { day: "12", month: "Dec", title: "Full-Day Training: HVAC Load Calculation & Duct Design", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: true },
+  { day: "17", month: "Dec", title: "Webinar: Variable Refrigerant Flow Systems — Design Pitfalls", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: true },
+  { day: "09", month: "Jan", title: "Site Visit: Central Chiller Plant of a High-Rise Complex", category: "Site Visit", location: "Gulberg, Lahore", time: "10:00 AM – 1:00 PM", upcoming: true },
+  { day: "18", month: "Feb", title: "MEP Connect Summit 2027", category: "Conference", location: "Expo Centre, Lahore", time: "Two days", upcoming: true },
+  { day: "21", month: "Nov", title: "Seminar: Fire Protection Codes for Commercial Buildings", category: "Seminar", location: "Avari Hotel, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
+  { day: "08", month: "Nov", title: "Electrical Power Distribution & Protection Coordination", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: false },
+  { day: "25", month: "Oct", title: "Webinar: Solar PV Integration in Building Services", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: false },
+  { day: "11", month: "Oct", title: "Seminar: Plumbing Design for Water Efficiency", category: "Seminar", location: "Pearl Continental, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
+];
+
+export type NewsItem = { tag: string; title: string; excerpt: string; date: string; accent: "blue" | "teal" | "green" };
+
+export const news: NewsItem[] = [
+  { tag: "Chapter News", title: "New Board of Governors installed for 2026–27", excerpt: "The incoming board took oath at the annual installation ceremony and outlined priorities for the year ahead.", date: "28 Nov 2026", accent: "blue" },
+  { tag: "Sustainability", title: "MEP Society joins national energy-efficiency campaign", excerpt: "Members will support awareness sessions on efficient HVAC, lighting and water systems in commercial buildings.", date: "20 Nov 2026", accent: "green" },
+  { tag: "Students", title: "Student design competition winners announced", excerpt: "Teams from five universities presented MEP designs for a net-zero community health centre.", date: "14 Nov 2026", accent: "teal" },
+  { tag: "Training", title: "300+ engineers complete fire-protection certificate", excerpt: "The six-week programme covered sprinkler hydraulics, detection systems and code compliance.", date: "02 Nov 2026", accent: "blue" },
+  { tag: "Journal", title: "MEP Journal Issue 08 now available", excerpt: "This issue features case studies on district cooling, smart metering and greywater reuse.", date: "25 Oct 2026", accent: "teal" },
+  { tag: "Networking", title: "Industry mixer brings together consultants and contractors", excerpt: "Over 200 professionals attended the evening of networking and short technical talks.", date: "10 Oct 2026", accent: "green" },
+];
+
+export const journals = [
+  { issue: "Issue 08", title: "District Cooling & Smart Metering", date: "Oct 2026" },
+  { issue: "Issue 07", title: "Fire Safety in High-Rise Buildings", date: "Jul 2026" },
+  { issue: "Issue 06", title: "Electrification & Energy Transition", date: "Apr 2026" },
+  { issue: "Newsletter", title: "Chapter Highlights — Autumn 2026", date: "Sep 2026" },
+];
+
+export const board = [
+  { name: "Engr. Member Name", role: "President", bio: "Leads the society's strategy, partnerships and annual programme." },
+  { name: "Engr. Member Name", role: "President-Elect", bio: "Oversees continuing professional development and training." },
+  { name: "Engr. Member Name", role: "Vice President", bio: "Coordinates chapters, committees and member engagement." },
+  { name: "Engr. Member Name", role: "Secretary", bio: "Manages governance, records and communication with members." },
+  { name: "Engr. Member Name", role: "Treasurer", bio: "Responsible for finance, budgeting and sponsorships." },
+  { name: "Engr. Member Name", role: "Director — Technical", bio: "Curates seminars, webinars and the MEP Journal." },
+  { name: "Engr. Member Name", role: "Director — Students", bio: "Runs student chapters, competitions and mentoring." },
+  { name: "Engr. Member Name", role: "Director — Sustainability", bio: "Champions green-building and energy-efficiency initiatives." },
+];
+
+export const membershipTiers = [
+  {
+    name: "Student",
+    price: "PKR 1,000",
+    period: "/ year",
+    features: ["Access to student chapter events", "Discounted training fees", "Mentorship programme", "Digital MEP Journal"],
+    highlighted: false,
+  },
+  {
+    name: "Professional",
+    price: "PKR 5,000",
+    period: "/ year",
+    features: ["All seminars & webinars", "CPD certificates", "Member directory listing", "Voting rights", "Printed MEP Journal"],
+    highlighted: true,
+  },
+  {
+    name: "Corporate",
+    price: "PKR 50,000",
+    period: "/ year",
+    features: ["Up to 10 nominated members", "Exhibition & sponsorship priority", "Logo on society website", "Hosted technical sessions"],
+    highlighted: false,
+  },
+];
