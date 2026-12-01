@@ -6,10 +6,10 @@ import { PageHeader, SectionHeading } from "@/components/ui";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Us – Johar Town, Lahore",
   path: "/contact",
   description:
-    "Contact MEP Society for membership, events, training, sponsorship or exhibition enquiries. Office at ASHRAE CPC Steps Learning Center, Johar Town, Lahore, Pakistan.",
+    "Contact MEP Society for membership, training, events or sponsorship. Visit us at ASHRAE CPC Steps Learning Center, Johar Town, Lahore or call +92 323 0045613.",
   keywords: ["contact MEP Society", "MEP Society Lahore", "MEP Johar Town"],
 });
 
@@ -25,7 +25,7 @@ const info = [
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Contact Us" crumb="Contact" />
+      <PageHeader title="Contact Us" crumb="Contact" path="/contact" />
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[1fr_1.6fr]">
           <div>

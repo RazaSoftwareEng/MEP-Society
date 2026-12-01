@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/data";
 import { baseKeywords, defaultDescription, defaultTitle, ogImage, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -23,11 +24,9 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   category: "Engineering",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: site.name,
     title: defaultTitle,
     description: defaultDescription,
@@ -45,6 +44,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
+  }),
 };
 
 export const viewport: Viewport = {
@@ -56,6 +59,7 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${siteUrl}/#organization`,
   name: site.name,
   description: defaultDescription,
   slogan: site.tagline,
@@ -64,6 +68,18 @@ const organizationJsonLd = {
   image: `${siteUrl}${ogImage.url}`,
   email: site.email,
   telephone: site.phone,
+  areaServed: { "@type": "Country", name: "Pakistan" },
+  knowsAbout: ["HVAC", "Electrical engineering", "Plumbing", "Building services", "Energy efficiency", "Solar PV"],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: "+92-323-0045613",
+      email: site.email,
+      areaServed: "PK",
+      availableLanguage: ["English", "Urdu"],
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Plot 797, G4, Johar Town, ASHRAE CPC Steps Learning Center",
@@ -78,10 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={poppins.variable}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd} />
         <Header />
         <main>{children}</main>
         <Footer />

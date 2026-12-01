@@ -14,7 +14,7 @@ export const siteUrl = (
 
 export const defaultTitle = `${site.name} — ${site.tagline}`;
 export const defaultDescription =
-  "MEP Society is a professional forum for Mechanical, Electrical and Plumbing engineers in Pakistan — seminars, trainings, webinars, the MEP Journal and networking. Connect · Transition · Sustain.";
+  "Professional forum for Mechanical, Electrical & Plumbing engineers in Pakistan — trainings, seminars, the MEP Journal and networking. Based in Lahore.";
 
 export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `${site.name} logo` };
 
@@ -36,10 +36,25 @@ export const routes: { path: string; priority: number; changeFrequency: "daily" 
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/events", priority: 0.9, changeFrequency: "weekly" },
   { path: "/news", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/board", priority: 0.6, changeFrequency: "yearly" },
   { path: "/membership", priority: 0.9, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" },
 ];
+
+/** schema.org BreadcrumbList: Home › page (› subpage). */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${siteUrl}${it.path === "/" ? "" : it.path}`,
+    })),
+  };
+}
 
 /** Builds complete per-page metadata: title, description, canonical, Open Graph and Twitter card. */
 export function pageMetadata({

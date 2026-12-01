@@ -7,10 +7,10 @@ import Timeline from "@/components/home/Timeline";
 import { site } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us – Forum for MEP Engineers in Pakistan",
   path: "/about",
   description:
-    "Learn about MEP Society — a non-profit forum for Mechanical, Electrical and Plumbing engineers. Our mission, pillars (Connect, Transition, Sustain), disciplines and history since 2015.",
+    "MEP Society is a non-profit forum for Mechanical, Electrical & Plumbing engineers in Pakistan. Learn about our mission, pillars and history since 2015.",
   keywords: ["about MEP Society", "MEP engineering forum", "non-profit engineering society"],
 });
 
@@ -29,12 +29,12 @@ const pillars = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="About MEP Society" crumb="About" />
+      <PageHeader title="About MEP Society" crumb="About" path="/about" />
 
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 lg:grid-cols-2">
           <div className="rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-100">
-            <Image src="/images/logo.jpg" alt="MEP Society full logo" width={1254} height={1254} className="rounded-2xl" />
+            <Image src="/images/logo-horizontal.png" alt="MEP Society full logo" width={770} height={306} className="w-full" />
           </div>
           <div>
             <SectionHeading align="left" eyebrow="Who We Are" title={site.tagline} />

@@ -4,19 +4,43 @@ import { Check } from "lucide-react";
 import SimpleForm from "@/components/SimpleForm";
 import { PageHeader, SectionHeading } from "@/components/ui";
 import { membershipTiers } from "@/lib/data";
+import JsonLd from "@/components/JsonLd";
+
+const faqs = [
+  {
+    q: "Who can become a member of MEP Society?",
+    a: "Membership is open to engineers, technologists and professionals working in Mechanical, Electrical and Plumbing (MEP) services, as well as engineering students and organisations such as consultants, contractors and manufacturers.",
+  },
+  {
+    q: "What are the benefits of membership?",
+    a: "Members get access to seminars, webinars and site visits, discounted training fees, CPD certificates, the MEP Journal, the member directory and networking opportunities with professionals across the industry.",
+  },
+  {
+    q: "How do I apply for membership?",
+    a: "Choose a membership type and fill in the application form on this page. Our team will contact you with the next steps and payment details. You can also call or WhatsApp us on +92 323 0045613.",
+  },
+  {
+    q: "Is there a student membership?",
+    a: "Yes. Student membership is designed for undergraduate and postgraduate engineering students and includes access to student chapter events, mentoring and discounted training.",
+  },
+  {
+    q: "Can a company register its employees?",
+    a: "Yes. Corporate membership allows an organisation to nominate up to 10 members and includes sponsorship and exhibition priority at MEP Society events.",
+  },
+];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Membership",
+  title: "Membership – Join Pakistan's MEP Engineers Network",
   path: "/membership",
   description:
-    "Join MEP Society as a Student, Professional or Corporate member. Get CPD certificates, discounted trainings, the MEP Journal and access to a 1,500+ member network.",
+    "Become a Student, Professional or Corporate member of MEP Society. Get CPD certificates, discounted trainings, the MEP Journal and a 1,500+ network.",
   keywords: ["MEP Society membership", "join engineering society", "CPD certificates", "student membership"],
 });
 
 export default function MembershipPage() {
   return (
     <>
-      <PageHeader title="Membership" crumb="Membership" />
+      <PageHeader title="Membership" crumb="Membership" path="/membership" />
 
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-4">
@@ -86,6 +110,35 @@ export default function MembershipPage() {
           </div>
         </div>
       </section>
+      <section className="py-24">
+        <div className="mx-auto max-w-3xl px-4">
+          <SectionHeading eyebrow="FAQ" title="Frequently Asked Questions" />
+          <div className="space-y-4">
+            {faqs.map((f) => (
+              <details key={f.q} className="group rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-100 open:ring-brand-blue/30">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy-900">
+                  {f.q}
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-brand-blue transition group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-4 leading-7 text-slate-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
     </>
   );
 }

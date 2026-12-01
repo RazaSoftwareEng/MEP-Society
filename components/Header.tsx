@@ -51,12 +51,15 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2">
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/images/emblem.png" alt="MEP Society logo" width={56} height={53} className="h-14 w-auto" priority />
-            <div className="leading-tight">
-              <p className="text-xl font-extrabold tracking-wide text-navy-900">MEP</p>
-              <p className="text-gradient text-xs font-semibold tracking-[0.35em]">SOCIETY</p>
-            </div>
+          <Link href="/" className="flex items-center" aria-label="MEP Society home">
+            <Image
+              src="/images/logo-horizontal.png"
+              alt="MEP Society — Forum for Professional Development and Networking"
+              width={770}
+              height={306}
+              className="h-14 w-auto sm:h-16"
+              priority
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">

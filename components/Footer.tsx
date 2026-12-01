@@ -9,6 +9,7 @@ const quickLinks = [
   { label: "Board of Governors", href: "/board" },
   { label: "Events & Activities", href: "/events" },
   { label: "News & Updates", href: "/news" },
+  { label: "Blog", href: "/blog" },
   { label: "Membership", href: "/membership" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -19,8 +20,8 @@ export default function Footer() {
       <Skyline className="absolute inset-x-0 top-0 h-20 w-full rotate-180 text-white/[0.03]" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="mb-4 inline-flex rounded-xl bg-white p-2">
-            <Image src="/images/emblem.png" alt="MEP Society" width={72} height={68} className="h-16 w-auto" />
+          <div className="mb-4 inline-flex rounded-xl bg-white px-3 py-2">
+            <Image src="/images/logo-horizontal.png" alt="MEP Society" width={770} height={306} className="h-16 w-auto" />
           </div>
           <p className="text-sm leading-relaxed">
             {site.name} — a {site.tagline.toLowerCase()} for Mechanical, Electrical & Plumbing engineers.

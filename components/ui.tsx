@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/data";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import JsonLd from "./JsonLd";
 
 export function SectionHeading({
   eyebrow,
@@ -52,19 +54,20 @@ export function ButtonLink({
   );
 }
 
-export function PageHeader({ title, crumb }: { title: string; crumb: string }) {
+export function PageHeader({ title, crumb, path }: { title: string; crumb: string; path: string }) {
   return (
     <section className="relative overflow-hidden bg-hero py-20 text-center text-white">
+      <JsonLd data={breadcrumbJsonLd([{ name: crumb, path }])} />
       <div className="absolute inset-0 bg-grid opacity-60" />
       <Skyline className="absolute inset-x-0 bottom-0 h-24 w-full text-white/[0.06]" />
       <div className="relative mx-auto max-w-7xl px-4">
         <h1 className="text-4xl font-bold md:text-5xl">{title}</h1>
-        <p className="mt-3 text-sm text-blue-100/80">
+        <nav aria-label="Breadcrumb" className="mt-3 text-sm text-blue-100/80">
           <Link href="/" className="hover:text-brand-lime">
             Home
           </Link>{" "}
-          / <span className="text-brand-lime">{crumb}</span>
-        </p>
+          / <span className="text-brand-lime" aria-current="page">{crumb}</span>
+        </nav>
       </div>
     </section>
   );

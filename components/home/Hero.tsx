@@ -51,7 +51,7 @@ export default function Hero() {
           <div className="relative mx-auto hidden w-full max-w-md lg:block">
             <div className="absolute inset-6 rounded-full bg-gradient-to-br from-brand-sky/40 to-brand-lime/40 blur-3xl" />
             <div className="relative rounded-[2rem] bg-white p-8 shadow-2xl shadow-black/40">
-              <Image src="/images/emblem.png" alt="MEP Society emblem" width={805} height={765} priority />
+              <Image src="/images/emblem.png" alt="MEP Society emblem" width={314} height={298} className="mx-auto w-full" priority />
             </div>
           </div>
         </div>

@@ -2,20 +2,52 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import EventsExplorer from "@/components/EventsExplorer";
 import { FeaturedEvent } from "@/components/home/FeaturedEvent";
+import JsonLd from "@/components/JsonLd";
 import { PageHeader, SectionHeading } from "@/components/ui";
+import { events, site } from "@/lib/data";
+import { siteUrl } from "@/lib/seo";
+
+const eventsJsonLd = events
+  .filter((e) => e.upcoming)
+  .map((e) => {
+    const online = e.location.startsWith("Online");
+    return {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      name: e.title,
+      startDate: e.date,
+      endDate: e.endDate ?? e.date,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: online
+        ? "https://schema.org/OnlineEventAttendanceMode"
+        : "https://schema.org/OfflineEventAttendanceMode",
+      location: online
+        ? { "@type": "VirtualLocation", url: `${siteUrl}/events` }
+        : {
+            "@type": "Place",
+            name: e.location,
+            address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+          },
+      description: `${e.category} by ${site.name}: ${e.title}.`,
+      image: `${siteUrl}/og-image.png`,
+      organizer: { "@type": "Organization", name: site.name, url: siteUrl },
+      url: `${siteUrl}/events`,
+    };
+  });
 
 export const metadata: Metadata = pageMetadata({
-  title: "Events & Activities",
+  title: "MEP Events, Trainings & Seminars in Lahore",
   path: "/events",
   description:
-    "Upcoming and recent MEP Society events — HVAC, electrical and plumbing seminars, full-day trainings, webinars, site visits and the MEP Connect Summit 2027 in Lahore.",
+    "Upcoming HVAC, electrical and plumbing trainings, seminars, webinars and site visits by MEP Society in Lahore, including MEP Connect Summit 2027.",
   keywords: ["MEP events", "HVAC training Lahore", "engineering seminars", "MEP webinars", "MEP Connect Summit 2027"],
 });
 
 export default function EventsPage() {
   return (
     <>
-      <PageHeader title="Events & Activities" crumb="Events" />
+      <JsonLd data={eventsJsonLd} />
+      <PageHeader title="Events & Activities" crumb="Events" path="/events" />
       <section className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading

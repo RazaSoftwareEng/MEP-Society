@@ -40,6 +40,7 @@ export const navItems: NavItem[] = [
     ],
   },
   { label: "Membership", href: "/membership" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -62,6 +63,10 @@ export const milestones = [
 export type EventCategory = "Seminar" | "Training" | "Webinar" | "Site Visit" | "Conference";
 
 export type EventItem = {
+  /** ISO start date, used for structured data */
+  date: string;
+  /** ISO end date for multi-day events */
+  endDate?: string;
   day: string;
   month: string;
   title: string;
@@ -72,14 +77,14 @@ export type EventItem = {
 };
 
 export const events: EventItem[] = [
-  { day: "12", month: "Dec", title: "Full-Day Training: HVAC Load Calculation & Duct Design", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: true },
-  { day: "17", month: "Dec", title: "Webinar: Variable Refrigerant Flow Systems — Design Pitfalls", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: true },
-  { day: "09", month: "Jan", title: "Site Visit: Central Chiller Plant of a High-Rise Complex", category: "Site Visit", location: "Gulberg, Lahore", time: "10:00 AM – 1:00 PM", upcoming: true },
-  { day: "18", month: "Feb", title: "MEP Connect Summit 2027", category: "Conference", location: "Expo Centre, Lahore", time: "Two days", upcoming: true },
-  { day: "21", month: "Nov", title: "Seminar: Fire Protection Codes for Commercial Buildings", category: "Seminar", location: "Avari Hotel, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
-  { day: "08", month: "Nov", title: "Electrical Power Distribution & Protection Coordination", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: false },
-  { day: "25", month: "Oct", title: "Webinar: Solar PV Integration in Building Services", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: false },
-  { day: "11", month: "Oct", title: "Seminar: Plumbing Design for Water Efficiency", category: "Seminar", location: "Pearl Continental, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
+  { date: "2026-12-12", day: "12", month: "Dec", title: "Full-Day Training: HVAC Load Calculation & Duct Design", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: true },
+  { date: "2026-12-17", day: "17", month: "Dec", title: "Webinar: Variable Refrigerant Flow Systems — Design Pitfalls", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: true },
+  { date: "2027-01-09", day: "09", month: "Jan", title: "Site Visit: Central Chiller Plant of a High-Rise Complex", category: "Site Visit", location: "Gulberg, Lahore", time: "10:00 AM – 1:00 PM", upcoming: true },
+  { date: "2027-02-18", day: "18", month: "Feb", endDate: "2027-02-19", title: "MEP Connect Summit 2027", category: "Conference", location: "Expo Centre, Lahore", time: "Two days", upcoming: true },
+  { date: "2026-11-21", day: "21", month: "Nov", title: "Seminar: Fire Protection Codes for Commercial Buildings", category: "Seminar", location: "Avari Hotel, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
+  { date: "2026-11-08", day: "08", month: "Nov", title: "Electrical Power Distribution & Protection Coordination", category: "Training", location: "Steps Learning Center, Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: false },
+  { date: "2026-10-25", day: "25", month: "Oct", title: "Webinar: Solar PV Integration in Building Services", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: false },
+  { date: "2026-10-11", day: "11", month: "Oct", title: "Seminar: Plumbing Design for Water Efficiency", category: "Seminar", location: "Pearl Continental, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
 ];
 
 export type NewsItem = { tag: string; title: string; excerpt: string; date: string; accent: "blue" | "teal" | "green" };

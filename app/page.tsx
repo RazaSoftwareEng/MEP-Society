@@ -9,8 +9,11 @@ import NewsCard from "@/components/NewsCard";
 import BoardGrid from "@/components/BoardGrid";
 import { ButtonLink, SectionHeading } from "@/components/ui";
 import { news } from "@/lib/data";
+import { blogs } from "@/lib/blogs";
+import BlogCard from "@/components/blog/BlogCard";
 import type { Metadata } from "next";
-import { defaultDescription, pageMetadata } from "@/lib/seo";
+import { defaultDescription, pageMetadata, siteUrl } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -21,6 +24,17 @@ export const metadata: Metadata = pageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "MEP Society",
+          url: siteUrl,
+          description: defaultDescription,
+          inLanguage: "en",
+          publisher: { "@id": `${siteUrl}/#organization` },
+        }}
+      />
       <Hero />
       <PresidentMessage />
       <Timeline />
@@ -62,6 +76,24 @@ export default function Home() {
       </section>
 
       <section className="bg-slate-50 py-24">
+        <div className="mx-auto max-w-7xl px-4">
+          <SectionHeading
+            eyebrow="MEP Insights"
+            title="From Our Blog"
+            subtitle="Technical articles and practical guides written by MEP professionals."
+          />
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {blogs.slice(0, 3).map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <ButtonLink href="/blog">Read All Articles</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading eyebrow="Leadership" title="Board of Governors" subtitle="2026 – 2027" />
           <BoardGrid limit={8} />

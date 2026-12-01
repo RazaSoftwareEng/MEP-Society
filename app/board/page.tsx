@@ -4,10 +4,10 @@ import BoardGrid from "@/components/BoardGrid";
 import { PageHeader, SectionHeading } from "@/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Board of Governors",
+  title: "Board of Governors 2026–27",
   path: "/board",
   description:
-    "Meet the MEP Society Board of Governors 2026–27 and the committees leading technical programmes, training, events, membership, students and sustainability.",
+    "Meet the MEP Society Board of Governors 2026–27 and the committees leading training, events, membership, student activities and sustainability.",
   keywords: ["MEP Society board", "board of governors", "engineering committees"],
 });
 
@@ -23,7 +23,7 @@ const committees = [
 export default function BoardPage() {
   return (
     <>
-      <PageHeader title="Board of Governors" crumb="Board" />
+      <PageHeader title="Board of Governors" crumb="Board" path="/board" />
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading eyebrow="Leadership" title="Board of Governors 2026 – 2027" />
