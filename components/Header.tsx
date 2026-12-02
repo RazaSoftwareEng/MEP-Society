@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { Calendar, ChevronDown, History, Landmark, Mail, Menu, Newspaper, Phone, Users, X } from "lucide-react";
 import { announcements, navItems, site } from "@/lib/data";
 import { SocialIcons } from "./ui";
+
+const navIcons = { users: Users, landmark: Landmark, history: History, calendar: Calendar, newspaper: Newspaper };
 
 export default function Header() {
   const pathname = usePathname();
@@ -39,7 +41,7 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-3">
             <span className="hidden md:inline">Follow us:</span>
-            <SocialIcons size="h-6 w-6" />
+            <SocialIcons size="h-8 w-8" />
           </div>
         </div>
       </div>
@@ -78,17 +80,26 @@ export default function Header() {
                   <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand-gradient" />
                 )}
                 {item.children && (
-                  <div className="invisible absolute top-full left-0 w-56 translate-y-2 pt-3 opacity-0 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                    <div className="overflow-hidden rounded-xl border border-slate-100 bg-white py-2 shadow-xl">
-                      {item.children.map((c) => (
-                        <Link
-                          key={c.href}
-                          href={c.href}
-                          className="block px-4 py-2 text-sm text-slate-600 hover:bg-blue-50 hover:text-brand-blue"
-                        >
-                          {c.label}
-                        </Link>
-                      ))}
+                  <div className="invisible absolute top-full left-0 w-80 translate-y-2 pt-3 opacity-0 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="space-y-1 rounded-2xl border border-slate-100 bg-white p-2 shadow-2xl">
+                      {item.children.map((c) => {
+                        const Icon = navIcons[c.icon];
+                        return (
+                          <Link
+                            key={c.href}
+                            href={c.href}
+                            className="group/card flex items-center gap-3 rounded-xl p-3 transition hover:bg-blue-50"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-brand-blue transition group-hover/card:bg-brand-gradient group-hover/card:text-white">
+                              <Icon className="h-5 w-5" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-sm font-semibold text-navy-900">{c.label}</span>
+                              <span className="block text-xs text-slate-500">{c.desc}</span>
+                            </span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 )}

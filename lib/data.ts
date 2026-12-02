@@ -11,14 +11,15 @@ export const site = {
   email: "info@mep.org.pk",
   address: "Plot 797, G4, Johar Town, Lahore — ASHRAE CPC Steps Learning Center",
   socials: {
-    facebook: "#",
-    linkedin: "#",
-    youtube: "#",
-    instagram: "#",
+    facebook: "https://www.facebook.com/profile.php?id=61597303881200",
+    linkedin: "https://www.linkedin.com/company/mep-society/",
+    youtube: "https://www.youtube.com/@Mepsociety",
+    instagram: "https://www.instagram.com/mep.society/",
   },
 };
 
-export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export type NavChild = { label: string; href: string; desc: string; icon: "users" | "landmark" | "history" | "calendar" | "newspaper" };
+export type NavItem = { label: string; href: string; children?: NavChild[] };
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
@@ -26,17 +27,17 @@ export const navItems: NavItem[] = [
     label: "About",
     href: "/about",
     children: [
-      { label: "Who We Are", href: "/about" },
-      { label: "Board of Governors", href: "/board" },
-      { label: "Our History", href: "/about#history" },
+      { label: "Who We Are", href: "/about", desc: "Our mission, vision and values", icon: "users" },
+      { label: "Board of Governors", href: "/board", desc: "The leaders guiding the society", icon: "landmark" },
+      { label: "Our History", href: "/about#history", desc: "Milestones since 2015", icon: "history" },
     ],
   },
   {
     label: "Activities",
     href: "/events",
     children: [
-      { label: "Events & Activities", href: "/events" },
-      { label: "News & Updates", href: "/news" },
+      { label: "Events & Activities", href: "/events", desc: "Seminars, trainings and site visits", icon: "calendar" },
+      { label: "News & Updates", href: "/news", desc: "Latest announcements and press", icon: "newspaper" },
     ],
   },
   { label: "Membership", href: "/membership" },

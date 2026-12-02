@@ -89,13 +89,13 @@ const socialPaths: Record<string, string> = {
     "M6.9 8.9H3.6V20h3.3zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8M20.4 13.7c0-3-.6-5.1-4-5.1-1.6 0-2.7.9-3.2 1.7V8.9H10V20h3.3v-5.5c0-1.4.3-2.8 2-2.8s1.8 1.6 1.8 2.9V20h3.3z",
   youtube:
     "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8M10 15V9l5.2 3z",
-  instagram:
-    "M12 7.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2m0 7.6a3 3 0 1 1 0-6 3 3 0 0 1 0 6m5.9-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0M21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8",
+  // Instagram is drawn with strokes (see SocialIcons) so the camera outline and lens stay hollow.
+  instagram: "",
 };
 
-export function SocialIcons({ className = "", size = "h-8 w-8" }: { className?: string; size?: string }) {
+export function SocialIcons({ className = "", size = "h-10 w-10" }: { className?: string; size?: string }) {
   return (
-    <div className={`flex gap-2 ${className}`}>
+    <div className={`flex gap-3 ${className}`}>
       {Object.entries(site.socials).map(([name, href]) => (
         <a
           key={name}
@@ -103,9 +103,25 @@ export function SocialIcons({ className = "", size = "h-8 w-8" }: { className?: 
           aria-label={name}
           className={`${size} flex items-center justify-center rounded-full bg-white/10 transition hover:bg-brand-green`}
         >
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-            <path d={socialPaths[name]} />
-          </svg>
+          {name === "instagram" ? (
+            <svg
+              viewBox="0 0 24 24"
+              className="h-1/2 w-1/2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="currentColor">
+              <path d={socialPaths[name]} />
+            </svg>
+          )}
         </a>
       ))}
     </div>
