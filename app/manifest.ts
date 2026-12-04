@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/data";
 import { defaultDescription } from "@/lib/seo";
 
+// Required for the static export (output: "export").
+export const dynamic = "force-static";
+
 // Served at /manifest.webmanifest
 export default function manifest(): MetadataRoute.Manifest {
   return {

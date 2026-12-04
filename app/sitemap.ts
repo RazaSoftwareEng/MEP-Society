@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { blogs } from "@/lib/blogs";
 import { routes, siteUrl } from "@/lib/seo";
 
+// Required for the static export (output: "export").
+export const dynamic = "force-static";
+
 // Served at /sitemap.xml
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
