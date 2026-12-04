@@ -13,10 +13,21 @@ export type Field = {
 };
 
 /**
- * Front-end only form. Wire `onSubmit` to an API route, email service or form backend before going live.
+ * Posts the form to /api/contact.php (a PHP mailer deployed with the static site),
+ * which emails it to info@mep.org.pk.
  */
-export default function SimpleForm({ fields, submitLabel }: { fields: Field[]; submitLabel: string }) {
+export default function SimpleForm({
+  fields,
+  submitLabel,
+  form,
+}: {
+  fields: Field[];
+  submitLabel: string;
+  form: "contact" | "membership";
+}) {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   if (sent) {
     return (
@@ -33,9 +44,25 @@ export default function SimpleForm({ fields, submitLabel }: { fields: Field[]; s
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        setSent(true);
+        setSending(true);
+        setError("");
+        try {
+          const data = Object.fromEntries(new FormData(e.currentTarget));
+          const res = await fetch("/api/contact.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, form }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (res.ok && json.success) setSent(true);
+          else setError(json.error || "Something went wrong. Please try again.");
+        } catch {
+          setError("Could not send. Please check your connection and try again.");
+        } finally {
+          setSending(false);
+        }
       }}
       className="grid gap-5 sm:grid-cols-2"
     >
@@ -60,8 +87,18 @@ export default function SimpleForm({ fields, submitLabel }: { fields: Field[]; s
           )}
         </label>
       ))}
-      <button className="rounded-full bg-brand-gradient px-8 py-3 text-sm font-semibold text-white shadow-lg hover:brightness-110 sm:col-span-2 sm:justify-self-start">
-        {submitLabel}
+      {/* Honeypot for spam bots: hidden from real visitors */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      {error && (
+        <p role="alert" className="text-sm text-red-600 sm:col-span-2">
+          {error}
+        </p>
+      )}
+      <button
+        disabled={sending}
+        className="rounded-full bg-brand-gradient px-8 py-3 text-sm font-semibold text-white shadow-lg hover:brightness-110 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+      >
+        {sending ? "Sending…" : submitLabel}
       </button>
     </form>
   );

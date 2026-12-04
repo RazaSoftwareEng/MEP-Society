@@ -49,6 +49,7 @@ jobs:
         run: |
           test -f out/index.html
           test -f out/.htaccess
+          php -l out/api/contact.php
 
       - name: Guard the target folder
         run: |

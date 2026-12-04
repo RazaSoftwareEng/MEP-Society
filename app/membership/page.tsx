@@ -95,6 +95,7 @@ export default function MembershipPage() {
           <SectionHeading eyebrow="Application" title="Membership Application" />
           <div className="rounded-3xl bg-white p-8 shadow-xl">
             <SimpleForm
+              form="membership"
               submitLabel="Submit Application"
               fields={[
                 { name: "name", label: "Full Name" },
