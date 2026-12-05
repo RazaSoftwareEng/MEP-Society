@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/data";
 import { Skyline, SocialIcons } from "./ui";
+import NewsletterForm from "./NewsletterForm";
 
 const quickLinks = [
   { label: "About Us", href: "/about" },
@@ -67,15 +68,7 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-lg font-semibold text-white">Newsletter</h3>
           <p className="mb-4 text-sm">Join our mailing list for events, trainings and journal releases.</p>
-          <form className="flex overflow-hidden rounded-full bg-white/10 ring-1 ring-white/15">
-            <input
-              type="email"
-              required
-              placeholder="Your email"
-              className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-blue-100/50 focus:outline-none"
-            />
-            <button className="bg-brand-gradient px-5 text-sm font-semibold text-white">Join</button>
-          </form>
+          <NewsletterForm />
         </div>
       </div>
 

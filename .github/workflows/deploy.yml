@@ -1,0 +1,80 @@
+name: Deploy to mep.org.pk
+
+# Every push to main builds the static site and uploads it to the shared
+# Linux hosting (Tech Logic Host / StackCP). It can also be run by hand from
+# the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The hosting package is shared with ies.com.pk, whose workflow uses the group
+# "hosting". Sharing it means two uploads never run at the same time.
+concurrency:
+  group: hosting
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: ssh.gb.stackcp.com
+  SSH_USER: ies.com.pk
+  # MEP's own document root, relative to the hosting home directory.
+  # It must NEVER be public_html: that folder holds ies.com.pk and ies-consult.com,
+  # and this upload deletes files that are no longer in the build.
+  WEB_ROOT: mep.org.pk
+  SITE_URL: https://mep.org.pk
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_URL }}
+
+      - name: Check build output
+        run: |
+          test -f out/index.html
+          test -f out/.htaccess
+          php -l out/api/contact.php
+
+      - name: Guard the target folder
+        run: |
+          case "$WEB_ROOT" in
+            ""|"."|"/"|"~"|public_html|public_html/|*..*|/*)
+              echo "::error::Refusing to deploy to '$WEB_ROOT' (other websites live there)"; exit 1 ;;
+          esac
+
+      - name: Setup SSH
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # Pinned host key of ssh.gb.stackcp.com
+          echo "ssh.gb.stackcp.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAD9Kh9Z6nNayDTbhodFXARVMq0nFClVcf36Q8Xz5fE6" > ~/.ssh/known_hosts
+
+      - name: Upload
+        run: |
+          ssh "$SSH_USER@$SSH_HOST" "mkdir -p '$WEB_ROOT'"
+          # --delete only ever applies inside MEP's own folder.
+          rsync -az --delete --chmod=D755,F644 out/ "$SSH_USER@$SSH_HOST:$WEB_ROOT/"
+
+      - name: Smoke test
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://mep.org.pk/")
+          echo "mep.org.pk returned HTTP $code"
+          test "$code" = "200"

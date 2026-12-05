@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
-// The live site (https://mep.org.pk) is hosted on Apache as a static export:
-// `npm run build` writes the complete site to the `out/` folder — upload its contents to public_html.
+// Static export: the site is built in GitHub Actions (.github/workflows/deploy.yml) and
+// uploaded as plain HTML/CSS/JS to the shared Linux hosting (no Node.js runtime there).
+// `npm run build` writes the complete site to the `out/` folder.
 const nextConfig: NextConfig = {
   output: "export",
   // URLs end with "/" (e.g. /about/) so Apache serves /about/index.html without extra redirects.

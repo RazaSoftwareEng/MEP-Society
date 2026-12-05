@@ -58,6 +58,7 @@ export default function ContactPage() {
           </div>
           <div className="rounded-3xl bg-white p-8 shadow-xl ring-1 ring-slate-100">
             <SimpleForm
+              form="contact"
               submitLabel="Send Message"
               fields={[
                 { name: "name", label: "Your Name" },
