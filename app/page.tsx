@@ -31,6 +31,7 @@ export default function Home() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "MEP Society",
+          alternateName: ["MEP Society Pakistan", "mep.org.pk"],
           url: absUrl("/"),
           description: defaultDescription,
           inLanguage: "en",
