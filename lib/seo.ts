@@ -20,7 +20,13 @@ export const defaultTitle = "MEP Society Pakistan – Forum for MEP Engineers in
 export const defaultDescription =
   "Join Pakistan's forum for Mechanical, Electrical & Plumbing engineers. HVAC & MEP trainings, seminars, site visits and networking in Lahore. Become a member.";
 
-export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `${site.name} logo` };
+export const ogImage = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: `${site.name} — Forum for MEP Engineers in Pakistan`,
+};
 
 export const baseKeywords = [
   "MEP Society",

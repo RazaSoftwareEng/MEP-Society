@@ -29,7 +29,7 @@ const eventsJsonLd = events
             address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
           },
       description: `${e.category} by ${site.name}: ${e.title}.`,
-      image: `${siteUrl}/og-image.png`,
+      image: `${siteUrl}/og-image.jpg`,
       organizer: { "@type": "Organization", name: site.name, url: siteUrl },
       url: absUrl("/events"),
     };
