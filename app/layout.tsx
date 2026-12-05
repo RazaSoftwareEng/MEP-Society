@@ -6,12 +6,22 @@ import ScrollReveal from "@/components/ScrollReveal";
 import FloatingContact from "@/components/FloatingContact";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/data";
-import { baseKeywords, defaultDescription, defaultTitle, ogImage, siteUrl } from "@/lib/seo";
+import {
+  absUrl,
+  baseKeywords,
+  bingSiteVerification,
+  defaultDescription,
+  defaultTitle,
+  googleSiteVerification,
+  ogImage,
+  siteUrl,
+} from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
   variable: "--font-poppins",
 });
 
@@ -45,10 +55,10 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
   formatDetection: { telephone: false },
-  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
-  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION && {
-    verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION },
-  }),
+  verification: {
+    google: googleSiteVerification,
+    ...(bingSiteVerification && { other: { "msvalidate.01": bingSiteVerification } }),
+  },
 };
 
 export const viewport: Viewport = {
@@ -62,9 +72,10 @@ const organizationJsonLd = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: site.name,
+  alternateName: ["MEP Society Pakistan", "MEP Society Lahore", "mep.org.pk"],
   description: defaultDescription,
   slogan: site.tagline,
-  url: siteUrl,
+  url: absUrl("/"),
   logo: `${siteUrl}/icon-512.png`,
   image: `${siteUrl}${ogImage.url}`,
   email: site.email,

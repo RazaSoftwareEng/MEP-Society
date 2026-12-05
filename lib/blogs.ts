@@ -7,7 +7,9 @@ export type Block =
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "quote"; text: string }
-  | { type: "callout"; title: string; text: string };
+  | { type: "callout"; title: string; text: string }
+  /** Call-to-action box with an internal link */
+  | { type: "cta"; text: string; href: string; label: string };
 
 export type BlogPost = {
   slug: string;
@@ -19,7 +21,9 @@ export type BlogPost = {
   excerpt: string;
   /** ISO date, YYYY-MM-DD */
   date: string;
-  category: "HVAC" | "Plumbing" | "Electrical";
+  /** ISO date of the last meaningful update (optional) */
+  updated?: string;
+  category: "HVAC" | "Plumbing" | "Electrical" | "Guide" | "Career" | "BIM";
   author: string;
   tags: string[];
   content: Block[];
@@ -125,8 +129,10 @@ const posts: BlogPost[] = [
         text: "A load calculation is not paperwork for approval — it is the decision that sets the comfort and running cost of the building for the next 20 years.",
       },
       {
-        type: "p",
-        text: "MEP Society regularly runs hands-on trainings on load calculation and duct design. Check our Events page for the next session, or contact us if you would like to arrange in-house training for your team.",
+        type: "cta",
+        text: "MEP Society runs hands-on trainings on cooling load calculation and duct design for engineers in Lahore. See the next session or arrange in-house training for your team.",
+        href: "/events",
+        label: "View upcoming trainings",
       },
     ],
   },
@@ -216,8 +222,10 @@ const posts: BlogPost[] = [
         text: "Every litre saved by design is saved every day, for the life of the building.",
       },
       {
-        type: "p",
-        text: "Interested in learning more? MEP Society's plumbing seminars cover pressure zoning, pump selection and water-reuse systems with real project case studies. See upcoming sessions on our Events page.",
+        type: "cta",
+        text: "MEP Society's plumbing seminars cover pressure zoning, pump selection and water-reuse systems with real project case studies.",
+        href: "/events",
+        label: "See upcoming seminars",
       },
     ],
   },
@@ -316,8 +324,337 @@ const posts: BlogPost[] = [
         text: "A well-designed PV system is invisible on the electricity bill only in the best way — it quietly delivers, year after year.",
       },
       {
+        type: "cta",
+        text: "MEP Society hosts regular webinars on solar PV design and grid integration. Members get access to recordings and technical resources.",
+        href: "/membership",
+        label: "Become a member",
+      },
+    ],
+  },
+  {
+    slug: "what-is-mep-engineering",
+    title: "What Is MEP Engineering? A Complete Guide to Mechanical, Electrical & Plumbing Systems",
+    seoTitle: "What Is MEP Engineering? A Complete Guide",
+    metaDescription:
+      "What does MEP stand for? A clear guide to Mechanical, Electrical & Plumbing engineering — systems, design process, codes used in Pakistan and careers.",
+    excerpt:
+      "MEP stands for Mechanical, Electrical and Plumbing — the systems that make a building comfortable, safe and usable. This guide explains what each discipline covers, how MEP design works and why it matters.",
+    date: "2026-12-03",
+    category: "Guide",
+    author: "MEP Society Technical Committee",
+    tags: ["MEP Engineering", "Building Services", "HVAC", "Electrical", "Plumbing"],
+    content: [
+      {
         type: "p",
-        text: "MEP Society hosts regular webinars on solar PV design and grid integration. Visit our Events page for upcoming sessions, or become a member to access recordings and technical resources.",
+        text: "MEP stands for Mechanical, Electrical and Plumbing. Together these disciplines — often called building services — cover everything that makes a building work for the people inside it: cooling and fresh air, power and lighting, clean water and drainage, and the systems that keep occupants safe in an emergency.",
+      },
+      {
+        type: "p",
+        text: "A building's structure keeps it standing, but its MEP systems make it habitable. They also account for a large share of construction cost and most of the energy a building uses over its life, which is why good MEP design has such a big impact on comfort, safety and running costs.",
+      },
+      { type: "h2", text: "What does each MEP discipline cover?" },
+      {
+        type: "p",
+        text: "Mechanical engineering in buildings is mainly about heating, ventilation and air conditioning (HVAC) — keeping spaces at the right temperature and humidity, and supplying enough fresh air. It typically includes:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Air-conditioning systems: chillers, VRF, packaged units and split systems.",
+          "Air distribution: air-handling units, ductwork, diffusers and exhaust systems.",
+          "Ventilation for car parks, kitchens and toilets, and smoke control systems.",
+          "Controls and building management systems (BMS).",
+        ],
+      },
+      {
+        type: "p",
+        text: "Electrical engineering delivers safe, reliable power to every part of the building:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Power distribution: transformers, LV switchgear, distribution boards and cabling.",
+          "Lighting design, emergency lighting and lighting controls.",
+          "Standby power: generators, UPS and automatic transfer switches.",
+          "Earthing, lightning protection and, increasingly, solar PV.",
+          "Low-current (ELV) systems: fire alarm, data networks, CCTV and access control.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Plumbing engineering manages water in and out of the building:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Cold and hot water supply, storage tanks and booster pumps.",
+          "Drainage, soil and waste pipes, vents and sewage connections.",
+          "Rainwater drainage and harvesting.",
+          "Water treatment, filtration and water-reuse systems.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "MEP or MEPF?",
+        text: "Fire protection — sprinklers, hydrants, fire pumps and hose reels — is sometimes treated as part of mechanical or plumbing, and sometimes as a fourth discipline. That is why you will also see the term MEPF (Mechanical, Electrical, Plumbing and Fire).",
+      },
+      { type: "h2", text: "Why MEP design matters" },
+      {
+        type: "ul",
+        items: [
+          "Comfort and health: correct temperature, humidity and fresh air directly affect occupants' wellbeing and productivity.",
+          "Safety: electrical protection, fire detection and fire-fighting systems protect lives and property.",
+          "Energy and running cost: HVAC and lighting are usually the largest energy users in a building.",
+          "Space and coordination: MEP services must fit in ceilings, shafts and plant rooms alongside the structure.",
+          "Maintenance: well-designed systems are easier and cheaper to operate for decades.",
+        ],
+      },
+      { type: "h2", text: "How the MEP design process works" },
+      {
+        type: "ol",
+        items: [
+          "Concept design: understand the brief, estimate loads and choose the main system types.",
+          "Schematic design: size major plant, plan plant rooms, shafts and main routes.",
+          "Detailed design: calculations, equipment schedules, specifications and drawings for every system.",
+          "Coordination: combine MEP, architectural and structural models to remove clashes before construction.",
+          "Construction and supervision: review shop drawings and material submittals, inspect installation.",
+          "Testing and commissioning: verify that every system performs as designed before handover.",
+        ],
+      },
+      { type: "h2", text: "Codes and standards commonly used in Pakistan" },
+      {
+        type: "p",
+        text: "MEP engineers in Pakistan typically work with a combination of local requirements and international standards, depending on the project and client. Commonly referenced documents include:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Building Code of Pakistan, including its energy provisions, and local authority by-laws.",
+          "ASHRAE standards and handbooks for HVAC design, ventilation and energy efficiency.",
+          "NFPA codes for fire protection and life safety.",
+          "IEC and BS EN standards for electrical installations.",
+          "International plumbing codes and manufacturer guidance for water and drainage systems.",
+        ],
+      },
+      { type: "h2", text: "Careers in MEP engineering" },
+      {
+        type: "p",
+        text: "MEP is one of the most in-demand fields in construction. Engineers work as design consultants, site and execution engineers, BIM coordinators, commissioning engineers, facility managers and application engineers for equipment manufacturers. Mechanical and electrical engineering graduates usually enter the field, and many build long careers in Pakistan and abroad.",
+      },
+      {
+        type: "quote",
+        text: "Architecture gives a building its form; MEP engineering gives it life.",
+      },
+      {
+        type: "cta",
+        text: "New to MEP? MEP Society connects students and young engineers with experienced professionals through seminars, trainings and mentoring.",
+        href: "/membership",
+        label: "Join MEP Society",
+      },
+    ],
+  },
+  {
+    slug: "mep-engineering-career-guide-pakistan",
+    title: "How to Build a Successful Career in MEP Engineering in Pakistan",
+    seoTitle: "MEP Engineering Career Guide for Pakistan",
+    metaDescription:
+      "Career guide for MEP engineers in Pakistan: job roles, PEC registration, software skills, certifications and a practical roadmap for your first five years.",
+    excerpt:
+      "From fresh graduate to senior MEP engineer — the roles available, the skills and software employers look for, and a practical roadmap for growing your career in Pakistan and beyond.",
+    date: "2026-11-10",
+    category: "Career",
+    author: "MEP Society Technical Committee",
+    tags: ["Career", "MEP Engineering", "Students", "Professional Development"],
+    content: [
+      {
+        type: "p",
+        text: "Every building needs cooling, power, water and fire safety — so skilled MEP engineers are needed on almost every construction project. For mechanical and electrical engineering graduates, MEP offers a clear, practical career path with opportunities in design, construction, operations and sales, both in Pakistan and internationally.",
+      },
+      {
+        type: "p",
+        text: "This guide is written for students and young engineers who want to understand how the field works and how to grow in it.",
+      },
+      { type: "h2", text: "Who can work in MEP?" },
+      {
+        type: "ul",
+        items: [
+          "Mechanical engineers — HVAC, plumbing and fire-fighting systems.",
+          "Electrical engineers — power distribution, lighting, low-current and renewable systems.",
+          "Civil and architectural engineers — often in plumbing, drainage or coordination roles.",
+          "Diploma holders (DAE) — as technologists, draughtspersons, supervisors and technicians.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Register with PEC",
+        text: "Engineering graduates should register with the Pakistan Engineering Council (PEC) as early as possible. PEC registration is required to practise engineering in Pakistan, and progressing to Professional Engineer (PE) status opens doors to senior and sign-off roles.",
+      },
+      { type: "h2", text: "Main career paths" },
+      {
+        type: "ul",
+        items: [
+          "Design engineer (consultancy): calculations, system selection, drawings and specifications.",
+          "Site / execution engineer (contractor): installation, supervision, quality and progress.",
+          "BIM modeller and coordinator: 3D models, clash detection and coordinated drawings.",
+          "Estimation and procurement: quantity take-off, costing, tendering and vendor management.",
+          "Testing and commissioning engineer: verifying that systems perform as designed.",
+          "Facility management / O&M: operating and maintaining building systems efficiently.",
+          "Application and sales engineer: selecting and supporting equipment for manufacturers and suppliers.",
+        ],
+      },
+      { type: "h2", text: "Software skills employers look for" },
+      {
+        type: "ul",
+        items: [
+          "AutoCAD for 2D drawings, and Revit MEP for BIM modelling.",
+          "Navisworks or similar tools for clash detection and coordination.",
+          "HVAC load calculation software such as Carrier HAP or Trane TRACE.",
+          "Lighting design tools such as DIALux, and electrical analysis tools such as ETAP.",
+          "Strong Excel skills for calculations, schedules and estimates.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Software is a tool, not a substitute for fundamentals. Employers value engineers who understand why a duct, cable or pipe is sized the way it is — and can check a software result by hand.",
+      },
+      { type: "h2", text: "Certifications that add value" },
+      {
+        type: "ul",
+        items: [
+          "ASHRAE certifications in areas such as building energy modelling, commissioning and high-performance building design.",
+          "LEED Green Associate or LEED AP for green-building projects.",
+          "Fire-protection and life-safety training based on NFPA codes.",
+          "Health and safety certifications for site roles.",
+        ],
+      },
+      { type: "h2", text: "A practical five-year roadmap" },
+      {
+        type: "ol",
+        items: [
+          "Year 1: Learn the basics on real projects — read drawings, visit sites, master AutoCAD and one calculation tool.",
+          "Year 2: Take ownership of a system (for example, a building's drainage or lighting) from design to installation.",
+          "Year 3: Learn BIM coordination and how the other disciplines work; get your PEC registration in order.",
+          "Year 4: Lead a small project or a discipline package; start mentoring juniors.",
+          "Year 5: Specialise (HVAC, power, fire, BIM, commissioning) and pursue a professional certification.",
+        ],
+      },
+      { type: "h2", text: "Tips for fresh graduates" },
+      {
+        type: "ul",
+        items: [
+          "Build a portfolio of small design exercises — a load calculation, a riser diagram, a lighting layout.",
+          "Spend time on site: seeing installations is the fastest way to understand design decisions.",
+          "Learn codes and standards early; they are the language of the industry.",
+          "Network with practising engineers at seminars, trainings and professional societies.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Strong fundamentals, site experience and a professional network — that combination builds an MEP career.",
+      },
+      {
+        type: "cta",
+        text: "Student or young engineer? MEP Society's student membership gives you trainings, mentoring and a network of practising MEP professionals.",
+        href: "/membership",
+        label: "Explore membership",
+      },
+    ],
+  },
+  {
+    slug: "mep-coordination-bim-clash-detection",
+    title: "MEP Coordination with BIM: How to Reduce Clashes and Rework on Site",
+    seoTitle: "MEP Coordination with BIM: Reduce Clashes",
+    metaDescription:
+      "How BIM-based MEP coordination works: federated models, clash detection, routing priorities and coordination meetings that cut rework and delays on site.",
+    excerpt:
+      "Ducts through beams, pipes through cable trays — clashes cost time and money on site. Learn how BIM-based MEP coordination finds and fixes them before construction starts.",
+    date: "2026-10-28",
+    category: "BIM",
+    author: "MEP Society Technical Committee",
+    tags: ["BIM", "MEP Coordination", "Revit", "Clash Detection", "Construction"],
+    content: [
+      {
+        type: "p",
+        text: "In a modern building, ceilings and shafts are crowded with ducts, pipes, cable trays, sprinkler lines and structural elements. When these services are designed separately and only combined on site, clashes are inevitable — and every clash means rework, delays and extra cost.",
+      },
+      {
+        type: "p",
+        text: "MEP coordination is the process of fitting all services together, with the architecture and structure, before construction. Building Information Modelling (BIM) has made this process far more reliable.",
+      },
+      { type: "h2", text: "Why clashes happen" },
+      {
+        type: "ul",
+        items: [
+          "Each discipline designs in isolation, using 2D drawings that hide vertical conflicts.",
+          "Ceiling voids are too shallow for the services that must pass through them.",
+          "Late design changes are not communicated to all disciplines.",
+          "Maintenance access and insulation thickness are not considered during routing.",
+        ],
+      },
+      { type: "h2", text: "How BIM-based coordination works" },
+      {
+        type: "ol",
+        items: [
+          "Each discipline builds its own 3D model (for example in Revit) to an agreed level of development.",
+          "The models are combined into a single federated model.",
+          "Clash detection software (such as Navisworks) automatically finds conflicts between elements.",
+          "Clashes are grouped, assigned to the responsible discipline and resolved in regular coordination meetings.",
+          "Coordinated models produce combined services drawings, sections and builder's work (openings and sleeves) drawings.",
+        ],
+      },
+      { type: "h2", text: "Types of clashes" },
+      {
+        type: "ul",
+        items: [
+          "Hard clashes: two elements physically occupy the same space — a duct through a beam.",
+          "Soft (clearance) clashes: elements do not touch, but there is no space for insulation, access or maintenance.",
+          "Workflow clashes: sequencing problems, such as services installed in an order that blocks later work.",
+        ],
+      },
+      { type: "h2", text: "Routing priorities that prevent most clashes" },
+      {
+        type: "p",
+        text: "Agreeing a routing priority at the start of the project avoids endless debates later. A typical order is:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Gravity drainage — it depends on slope and cannot easily move up or down.",
+          "Large ducts — they take the most space and have limited flexibility.",
+          "Cable trays and busbars — they need bending radius and separation from water services.",
+          "Sprinkler mains and branches.",
+          "Pressurised water pipes — they are the easiest to reroute.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Coordination tip",
+        text: "Define standard ceiling-void zones early — for example, ducts at the top, then cable trays, then pipes — and reserve clear space for access panels and future maintenance.",
+      },
+      { type: "h2", text: "Making coordination meetings effective" },
+      {
+        type: "ul",
+        items: [
+          "Hold short, regular meetings with all disciplines and the main contractor.",
+          "Review clashes by area and level, not as one long list.",
+          "Record every decision, owner and deadline in a shared clash log.",
+          "Freeze coordinated zones before fabrication and installation start.",
+        ],
+      },
+      { type: "h2", text: "The benefits" },
+      {
+        type: "p",
+        text: "Well-run BIM coordination reduces site rework and material waste, improves installation quality, speeds up approvals and gives the client accurate as-built information for facility management. On complex projects, the time spent coordinating digitally is usually recovered many times over on site.",
+      },
+      {
+        type: "quote",
+        text: "Every clash solved on screen is a problem that never reaches the site.",
+      },
+      {
+        type: "cta",
+        text: "Want to learn Revit MEP and clash detection workflows? Follow MEP Society's events for BIM trainings and workshops.",
+        href: "/events",
+        label: "View upcoming events",
       },
     ],
   },

@@ -28,8 +28,10 @@ export default function Hero() {
               <span className="bg-gradient-to-r from-brand-sky to-brand-lime bg-clip-text text-transparent">
                 Society
               </span>
+              <span className="mt-4 block text-lg leading-snug font-normal text-blue-100/90 md:text-xl">
+                {site.tagline} for Mechanical, Electrical &amp; Plumbing Engineers in Pakistan
+              </span>
             </h1>
-            <p className="mt-4 text-lg text-blue-100/90 md:text-xl">{site.tagline}</p>
             <div className="mt-6 flex flex-wrap gap-6 text-sm font-semibold tracking-widest">
               {site.pillars.map((p, i) => (
                 <span key={p} className="flex items-center gap-2">

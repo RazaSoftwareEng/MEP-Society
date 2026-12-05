@@ -1,0 +1,52 @@
+# MEP Society — Apache config for the static Next.js export (https://mep.org.pk)
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) One canonical host: www.mep.org.pk -> mep.org.pk (avoids duplicate content).
+  #    HTTP -> HTTPS is left to the hosting panel's "Force HTTPS" setting, which is
+  #    safe behind the host's proxy (an .htaccess HTTPS check can loop there).
+  RewriteCond %{HTTP_HOST} ^www\.mep\.org\.pk$ [NC]
+  RewriteRule ^ https://mep.org.pk%{REQUEST_URI} [L,R=301,NE]
+
+  # 2) /page/index.html -> /page/  (avoid duplicate URLs for the same page)
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301,NE]
+
+  # 3) Add the trailing slash in one hop for page URLs (e.g. /about -> /about/)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,8}$
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [L,R=301,NE]
+</IfModule>
+
+# Compression (faster pages = better Core Web Vitals)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>
+
+# Browser caching: hashed Next.js assets forever, HTML always fresh
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|avif|gif|svg|ico|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/_next/static/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # Basic security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/x-icon .ico
+</IfModule>

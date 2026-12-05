@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   title: "About Us – Forum for MEP Engineers in Pakistan",
   path: "/about",
   description:
-    "MEP Society is a non-profit forum for Mechanical, Electrical & Plumbing engineers in Pakistan. Learn about our mission, pillars and history since 2015.",
+    "Learn about MEP Society, a professional forum for Mechanical, Electrical & Plumbing engineers in Pakistan — our mission, pillars, disciplines and journey.",
   keywords: ["about MEP Society", "MEP engineering forum", "non-profit engineering society"],
 });
 

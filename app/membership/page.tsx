@@ -33,7 +33,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Membership – Join Pakistan's MEP Engineers Network",
   path: "/membership",
   description:
-    "Become a Student, Professional or Corporate member of MEP Society. Get CPD certificates, discounted trainings, the MEP Journal and a 1,500+ network.",
+    "Become a Student, Professional or Corporate member of MEP Society. Get CPD certificates, discounted MEP trainings, the MEP Journal and an industry network.",
   keywords: ["MEP Society membership", "join engineering society", "CPD certificates", "student membership"],
 });
 

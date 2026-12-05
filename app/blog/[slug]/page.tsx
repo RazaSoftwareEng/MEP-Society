@@ -11,7 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { Skyline } from "@/components/ui";
 import { type Block, blogs, formatDate, getPost, headings, readingTime, slugify } from "@/lib/blogs";
 import { site } from "@/lib/data";
-import { breadcrumbJsonLd, ogImage, siteUrl } from "@/lib/seo";
+import { absUrl, breadcrumbJsonLd, ogImage, siteUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -88,6 +88,18 @@ function ArticleBlock({ block }: { block: Block }) {
           <p className="text-xl leading-relaxed font-medium italic">{block.text}</p>
         </blockquote>
       );
+    case "cta":
+      return (
+        <aside className="my-10 flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-blue-50 to-green-50 p-6 ring-1 ring-blue-100 sm:flex-row sm:items-center sm:justify-between">
+          <p className="leading-7 text-navy-900">{block.text}</p>
+          <Link
+            href={block.href}
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:brightness-110 sm:self-center"
+          >
+            {block.label} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </aside>
+      );
     case "callout":
       return (
         <aside className="my-8 flex gap-4 rounded-2xl border-l-4 border-brand-green bg-green-50 p-6">
@@ -105,7 +117,7 @@ export default async function BlogPostPage({ params }: Props) {
   const post = getPost((await params).slug);
   if (!post) notFound();
 
-  const url = `${siteUrl}/blog/${post.slug}`;
+  const url = absUrl(`/blog/${post.slug}`);
   const toc = headings(post);
   const minutes = readingTime(post);
   const index = blogs.findIndex((b) => b.slug === post.slug);
@@ -120,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
-      dateModified: post.date,
+      dateModified: post.updated ?? post.date,
       articleSection: post.category,
       keywords: post.tags.join(", "),
       wordCount: minutes * 200,

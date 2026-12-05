@@ -63,6 +63,12 @@ export const milestones = [
 
 export type EventCategory = "Seminar" | "Training" | "Webinar" | "Site Visit" | "Conference";
 
+/**
+ * Set to true once the events below are real, confirmed events.
+ * Until then the Events page does not send Event structured data to Google.
+ */
+export const eventsAreConfirmed = false;
+
 export type EventItem = {
   /** ISO start date, used for structured data */
   date: string;

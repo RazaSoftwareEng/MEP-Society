@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { site } from "./data";
 
-/**
- * Public URL of the site, used for canonical links, sitemap and social previews.
- * Set NEXT_PUBLIC_SITE_URL in Vercel (e.g. https://mepsociety.org) once you have a custom domain.
- * Until then Vercel's production URL is used automatically.
- */
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
-  "http://localhost:3000"
-).replace(/\/$/, "");
+/** Public URL of the live site, used for canonical links, sitemap, structured data and social previews. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://mep.org.pk").replace(/\/$/, "");
 
-export const defaultTitle = `${site.name} — ${site.tagline}`;
+/** Absolute URL for a page, matching the site's trailing-slash URLs (e.g. https://mep.org.pk/about/). */
+export function absUrl(path: string) {
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  return clean ? `${siteUrl}/${clean}/` : `${siteUrl}/`;
+}
+
+/** Google Search Console HTML-tag verification (public value, safe to commit). */
+export const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "1zeGsHSEgT_cTX4VJxSmZ1gV-HJP7d7cU1P6ix7EVJk";
+/** Bing Webmaster Tools verification — paste the msvalidate.01 value here when available. */
+export const bingSiteVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "";
+
+export const defaultTitle = "MEP Society Pakistan – Forum for MEP Engineers in Lahore";
 export const defaultDescription =
-  "Professional forum for Mechanical, Electrical & Plumbing engineers in Pakistan — trainings, seminars, the MEP Journal and networking. Based in Lahore.";
+  "Join Pakistan's forum for Mechanical, Electrical & Plumbing engineers. HVAC & MEP trainings, seminars, site visits and networking in Lahore. Become a member.";
 
 export const ogImage = { url: "/og-image.png", width: 1200, height: 630, alt: `${site.name} logo` };
 
@@ -26,6 +30,8 @@ export const baseKeywords = [
   "building services engineering",
   "MEP Pakistan",
   "MEP Lahore",
+  "MEP engineering",
+  "MEP training Lahore",
   "professional development",
   "engineering networking",
 ];
@@ -51,7 +57,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      item: `${siteUrl}${it.path === "/" ? "" : it.path}`,
+      item: absUrl(it.path),
     })),
   };
 }

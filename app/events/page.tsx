@@ -4,8 +4,8 @@ import EventsExplorer from "@/components/EventsExplorer";
 import { FeaturedEvent } from "@/components/home/FeaturedEvent";
 import JsonLd from "@/components/JsonLd";
 import { PageHeader, SectionHeading } from "@/components/ui";
-import { events, site } from "@/lib/data";
-import { siteUrl } from "@/lib/seo";
+import { events, eventsAreConfirmed, site } from "@/lib/data";
+import { absUrl, siteUrl } from "@/lib/seo";
 
 const eventsJsonLd = events
   .filter((e) => e.upcoming)
@@ -22,7 +22,7 @@ const eventsJsonLd = events
         ? "https://schema.org/OnlineEventAttendanceMode"
         : "https://schema.org/OfflineEventAttendanceMode",
       location: online
-        ? { "@type": "VirtualLocation", url: `${siteUrl}/events` }
+        ? { "@type": "VirtualLocation", url: absUrl("/events") }
         : {
             "@type": "Place",
             name: e.location,
@@ -31,7 +31,7 @@ const eventsJsonLd = events
       description: `${e.category} by ${site.name}: ${e.title}.`,
       image: `${siteUrl}/og-image.png`,
       organizer: { "@type": "Organization", name: site.name, url: siteUrl },
-      url: `${siteUrl}/events`,
+      url: absUrl("/events"),
     };
   });
 
@@ -46,7 +46,7 @@ export const metadata: Metadata = pageMetadata({
 export default function EventsPage() {
   return (
     <>
-      <JsonLd data={eventsJsonLd} />
+      {eventsAreConfirmed && <JsonLd data={eventsJsonLd} />}
       <PageHeader title="Events & Activities" crumb="Events" path="/events" />
       <section className="bg-slate-50 py-24">
         <div className="mx-auto max-w-7xl px-4">

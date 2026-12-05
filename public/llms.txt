@@ -1,0 +1,26 @@
+# MEP Society
+
+> MEP Society is a professional forum for Mechanical, Electrical and Plumbing (MEP) engineers in Pakistan, based in Lahore. It organises HVAC, electrical and plumbing trainings, technical seminars, webinars, site visits and networking events, and publishes the MEP Journal and technical articles for building services professionals. Tagline: "Forum for Professional Development and Networking" — Connect · Transition · Sustain.
+
+- Website: https://mep.org.pk/
+- Address: ASHRAE CPC Steps Learning Center, Plot 797, G4, Johar Town, Lahore, Pakistan
+- Phone / WhatsApp: +92 323 0045613
+- Email: info@mep.org.pk
+
+## Main pages
+
+- [About MEP Society](https://mep.org.pk/about/): mission, pillars, MEP disciplines and history
+- [Events & Trainings](https://mep.org.pk/events/): HVAC, electrical, plumbing and fire-protection trainings, seminars, webinars and site visits
+- [Membership](https://mep.org.pk/membership/): Student, Professional and Corporate membership, benefits and FAQs
+- [Board of Governors](https://mep.org.pk/board/): leadership and committees
+- [News & Updates](https://mep.org.pk/news/): announcements and the MEP Journal
+- [Contact](https://mep.org.pk/contact/): address, phone, WhatsApp and contact form
+
+## Technical articles
+
+- [What Is MEP Engineering? A Complete Guide](https://mep.org.pk/blog/what-is-mep-engineering/)
+- [MEP Engineering Career Guide for Pakistan](https://mep.org.pk/blog/mep-engineering-career-guide-pakistan/)
+- [MEP Coordination with BIM: Reduce Clashes](https://mep.org.pk/blog/mep-coordination-bim-clash-detection/)
+- [7 Common HVAC Cooling Load Calculation Mistakes](https://mep.org.pk/blog/hvac-cooling-load-calculation-mistakes/)
+- [Water-Efficient Plumbing Design for High-Rise Buildings](https://mep.org.pk/blog/water-efficient-plumbing-design-high-rise-buildings/)
+- [Rooftop Solar PV Integration in Commercial Buildings](https://mep.org.pk/blog/rooftop-solar-pv-integration-commercial-buildings/)

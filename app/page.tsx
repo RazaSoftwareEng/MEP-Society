@@ -12,13 +12,15 @@ import { news } from "@/lib/data";
 import { blogs } from "@/lib/blogs";
 import BlogCard from "@/components/blog/BlogCard";
 import type { Metadata } from "next";
-import { defaultDescription, pageMetadata, siteUrl } from "@/lib/seo";
+import { absUrl, defaultDescription, pageMetadata, siteUrl } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import SeoIntro from "@/components/home/SeoIntro";
+import HomeFaq from "@/components/home/HomeFaq";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
   description: defaultDescription,
-  keywords: ["MEP Society Pakistan", "MEP seminars", "HVAC trainings", "MEP Journal"],
+  keywords: ["MEP Society Pakistan", "MEP engineers Lahore", "HVAC training Lahore", "MEP seminars", "MEP Journal", "what is MEP"],
 });
 
 export default function Home() {
@@ -29,13 +31,14 @@ export default function Home() {
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "MEP Society",
-          url: siteUrl,
+          url: absUrl("/"),
           description: defaultDescription,
           inLanguage: "en",
           publisher: { "@id": `${siteUrl}/#organization` },
         }}
       />
       <Hero />
+      <SeoIntro />
       <PresidentMessage />
       <Timeline />
       <Journals />
@@ -102,6 +105,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomeFaq />
 
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-4">

@@ -3,7 +3,7 @@ import { Droplets, Fan, Zap } from "lucide-react";
 import BlogCard from "@/components/blog/BlogCard";
 import { ButtonLink, PageHeader, SectionHeading } from "@/components/ui";
 import { blogs } from "@/lib/blogs";
-import { pageMetadata, siteUrl } from "@/lib/seo";
+import { absUrl, pageMetadata, siteUrl } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
@@ -30,12 +30,12 @@ export default function BlogPage() {
           "@context": "https://schema.org",
           "@type": "Blog",
           name: "MEP Insights Blog",
-          url: `${siteUrl}/blog`,
+          url: absUrl("/blog"),
           publisher: { "@id": `${siteUrl}/#organization` },
           blogPost: blogs.map((b) => ({
             "@type": "BlogPosting",
             headline: b.title,
-            url: `${siteUrl}/blog/${b.slug}`,
+            url: absUrl(`/blog/${b.slug}`),
             datePublished: b.date,
           })),
         }}
@@ -53,7 +53,7 @@ export default function BlogPage() {
           <BlogCard post={latest} featured />
 
           {rest.length > 0 && (
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
+            <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {rest.map((post) => (
                 <BlogCard key={post.slug} post={post} />
               ))}
