@@ -47,6 +47,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Turns markdown-style [text](/path/) inside article text into internal links. */
+function renderInline(text: string) {
+  const parts: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    parts.push(
+      <Link key={m.index} href={m[2]} className="font-medium text-brand-blue underline decoration-brand-blue/30 underline-offset-4 hover:decoration-brand-blue">
+        {m[1]}
+      </Link>,
+    );
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 function ArticleBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "h2":
@@ -56,14 +75,14 @@ function ArticleBlock({ block }: { block: Block }) {
         </h2>
       );
     case "p":
-      return <p className="mb-5 text-[1.05rem] leading-8 text-slate-600">{block.text}</p>;
+      return <p className="mb-5 text-[1.05rem] leading-8 text-slate-600">{renderInline(block.text)}</p>;
     case "ul":
       return (
         <ul className="mb-6 space-y-3">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3 text-[1.05rem] leading-7 text-slate-600">
               <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-brand-green" />
-              <span>{item}</span>
+              <span>{renderInline(item)}</span>
             </li>
           ))}
         </ul>
@@ -76,7 +95,7 @@ function ArticleBlock({ block }: { block: Block }) {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-gradient text-sm font-bold text-white">
                 {i + 1}
               </span>
-              <span>{item}</span>
+              <span>{renderInline(item)}</span>
             </li>
           ))}
         </ol>
@@ -91,7 +110,7 @@ function ArticleBlock({ block }: { block: Block }) {
     case "cta":
       return (
         <aside className="my-10 flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-blue-50 to-green-50 p-6 ring-1 ring-blue-100 sm:flex-row sm:items-center sm:justify-between">
-          <p className="leading-7 text-navy-900">{block.text}</p>
+          <p className="leading-7 text-navy-900">{renderInline(block.text)}</p>
           <Link
             href={block.href}
             className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:brightness-110 sm:self-center"
@@ -106,7 +125,7 @@ function ArticleBlock({ block }: { block: Block }) {
           <Lightbulb className="mt-0.5 h-6 w-6 shrink-0 text-brand-green" />
           <div>
             <p className="font-semibold text-navy-900">{block.title}</p>
-            <p className="mt-1 leading-7 text-slate-600">{block.text}</p>
+            <p className="mt-1 leading-7 text-slate-600">{renderInline(block.text)}</p>
           </div>
         </aside>
       );
@@ -123,7 +142,16 @@ export default async function BlogPostPage({ params }: Props) {
   const index = blogs.findIndex((b) => b.slug === post.slug);
   const newer = blogs[index - 1];
   const older = blogs[index + 1];
-  const related = blogs.filter((b) => b.slug !== post.slug).slice(0, 2);
+  // Related = most shared tags (+ same category bonus), newest first on ties.
+  const related = blogs
+    .filter((b) => b.slug !== post.slug)
+    .map((b) => ({
+      b,
+      score: b.tags.filter((t) => post.tags.includes(t)).length + (b.category === post.category ? 2 : 0),
+    }))
+    .sort((x, y) => y.score - x.score || y.b.date.localeCompare(x.b.date))
+    .slice(0, 3)
+    .map((x) => x.b);
 
   const jsonLd = [
     {
@@ -304,7 +332,7 @@ export default async function BlogPostPage({ params }: Props) {
                 View all articles <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="grid gap-8 md:grid-cols-2">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <BlogCard key={p.slug} post={p} />
               ))}

@@ -18,6 +18,7 @@
 
 ## Technical articles
 
+- [Fire Protection Systems in Buildings: A Guide](https://mep.org.pk/blog/fire-protection-systems-buildings-guide/)
 - [What Is MEP Engineering? A Complete Guide](https://mep.org.pk/blog/what-is-mep-engineering/)
 - [MEP Engineering Career Guide for Pakistan](https://mep.org.pk/blog/mep-engineering-career-guide-pakistan/)
 - [MEP Coordination with BIM: Reduce Clashes](https://mep.org.pk/blog/mep-coordination-bim-clash-detection/)

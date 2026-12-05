@@ -1,4 +1,4 @@
-import { Boxes, Building2, Droplets, Fan, GraduationCap, Zap } from "lucide-react";
+import { Boxes, Building2, Droplets, Fan, Flame, GraduationCap, Zap } from "lucide-react";
 import type { BlogPost } from "@/lib/blogs";
 import { Skyline } from "../ui";
 
@@ -9,6 +9,7 @@ const styles: Record<BlogPost["category"], { bg: string; icon: typeof Fan }> = {
   Guide: { bg: "from-navy-950 via-navy-900 to-brand-teal", icon: Building2 },
   Career: { bg: "from-brand-teal via-brand-green to-brand-lime", icon: GraduationCap },
   BIM: { bg: "from-navy-900 via-brand-blue to-brand-green", icon: Boxes },
+  Fire: { bg: "from-navy-950 via-red-900 to-orange-600", icon: Flame },
 };
 
 /** Branded cover art used until real cover photos are added. */

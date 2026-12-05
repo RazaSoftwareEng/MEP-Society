@@ -1,5 +1,6 @@
 // Blog posts. To add a post, append an object to `blogs` — the listing page,
 // detail page, sitemap and SEO tags pick it up automatically.
+// Inside p / ul / ol / callout / cta text, write [link text](/path/) for an internal link.
 
 export type Block =
   | { type: "h2"; text: string }
@@ -23,13 +24,193 @@ export type BlogPost = {
   date: string;
   /** ISO date of the last meaningful update (optional) */
   updated?: string;
-  category: "HVAC" | "Plumbing" | "Electrical" | "Guide" | "Career" | "BIM";
+  category: "HVAC" | "Plumbing" | "Electrical" | "Guide" | "Career" | "BIM" | "Fire";
   author: string;
   tags: string[];
   content: Block[];
 };
 
 const posts: BlogPost[] = [
+  {
+    slug: "fire-protection-systems-buildings-guide",
+    title: "Fire Protection Systems in Buildings: Sprinklers, Fire Pumps, Alarms and Codes",
+    seoTitle: "Fire Protection Systems in Buildings: A Guide",
+    metaDescription:
+      "Guide to fire protection systems in buildings: sprinklers, fire pumps, hydrants, fire alarms, smoke control and the NFPA codes used in Pakistan.",
+    excerpt:
+      "Sprinklers, fire pumps, hydrants, alarms and smoke control — how the fire protection side of MEP (the F in MEPF) works, which codes apply in Pakistan and the design mistakes to avoid.",
+    date: "2026-12-05",
+    category: "Fire",
+    author: "MEP Society Technical Committee",
+    tags: ["Fire Protection", "Sprinklers", "NFPA", "Life Safety", "MEP Engineering"],
+    content: [
+      {
+        type: "p",
+        text: "Fire protection is the part of building services that matters most on the worst day of a building's life. When it is designed and maintained well, a fire is detected early, controlled or put out by sprinklers, and occupants leave safely through smoke-free routes. When it is not, small fires become disasters — a lesson repeated in factories, plazas and high-rises around the world, including in Pakistan.",
+      },
+      {
+        type: "p",
+        text: "Fire protection is often counted as the fourth discipline of MEP, which is why many projects use the term MEPF. If you are new to the field, start with our overview of [what MEP engineering covers](/blog/what-is-mep-engineering/). This guide focuses on the main fire systems, how they work together and the codes engineers use to design them.",
+      },
+      { type: "h2", text: "Active vs passive fire protection" },
+      {
+        type: "p",
+        text: "Fire safety in a building relies on two complementary approaches:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Active fire protection: systems that detect a fire or act on it — fire alarms, sprinklers, hydrants and hose reels, fire pumps, clean-agent suppression and smoke control fans.",
+          "Passive fire protection: built-in features that contain fire and smoke — fire-rated walls, floors and doors, fire-stopping around pipes, ducts and cables, fire dampers and protected escape stairs.",
+        ],
+      },
+      {
+        type: "p",
+        text: "MEP engineers design most of the active systems, but they also affect passive protection: every duct, pipe or cable tray that passes through a fire-rated wall or slab needs a fire damper or a tested fire-stopping detail.",
+      },
+      { type: "h2", text: "Sprinkler systems: types and hazard classes" },
+      {
+        type: "p",
+        text: "Automatic sprinklers are the most effective single fire protection measure in most buildings. Each sprinkler head opens individually when its glass bulb or fusible link reaches its rated temperature, so only the heads near the fire discharge water. Common system types are:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Wet pipe: pipes are always full of water, so discharge is immediate. The simplest and most common type, used in offices, hotels, hospitals and residential towers.",
+          "Dry pipe: pipes hold pressurised air and fill with water only when a head opens. Used where pipes could freeze, such as cold stores.",
+          "Pre-action: water enters the pipes only after the fire detection system confirms a fire. Used where accidental discharge would be costly, such as data centres, archives and museums.",
+          "Deluge: all heads are open, and the whole area is sprayed when the detection system activates. Used for high hazards such as transformers and fuel storage.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Under NFPA 13, design starts by classifying the occupancy hazard — Light Hazard (offices, hospitals, residences), Ordinary Hazard Groups 1 and 2 (car parks, retail, light manufacturing) and Extra Hazard Groups 1 and 2 (processes with flammable liquids). The hazard class sets the design density, the design area, the spacing of heads and the water duration, and the system is then sized by hydraulic calculation.",
+      },
+      {
+        type: "callout",
+        title: "Coordination matters",
+        text: "A sprinkler head blocked by a duct, cable tray or light fitting cannot protect the space below it. Sprinkler routing and head locations must be checked against other services during [BIM coordination](/blog/mep-coordination-bim-clash-detection/).",
+      },
+      { type: "h2", text: "Fire pumps and water storage" },
+      {
+        type: "p",
+        text: "Unless the city mains can reliably supply the full flow and pressure — rarely the case in Pakistan — a building needs its own fire pump set and a dedicated fire water reserve. A typical fire pump set, designed and installed to NFPA 20, includes:",
+      },
+      {
+        type: "ul",
+        items: [
+          "A main electric fire pump, fed by a dedicated supply that is not disconnected with normal building power.",
+          "A diesel-engine standby pump, so the system works even when the grid and generators fail.",
+          "A small jockey pump that keeps the system pressurised and makes up minor leaks, so the main pumps start only for real demand.",
+          "Listed fire pumps, controllers and valves, with a test header or flow meter so the pumps can be tested at full flow.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The fire water reserve must hold enough water for the sprinkler and hose demand for the required duration — typically between 30 and 90 minutes depending on the hazard and the standard applied. Keep it truly dedicated: if domestic water and fire water share a tank, the domestic suction must sit above the fire reserve level so that daily use can never draw it down. Domestic water systems, pressure zoning and booster sets are covered in our article on [water-efficient plumbing design for high-rise buildings](/blog/water-efficient-plumbing-design-high-rise-buildings/).",
+      },
+      { type: "h2", text: "Hydrants, standpipes and hose reels" },
+      {
+        type: "p",
+        text: "Standpipe systems (NFPA 14) bring water to every floor so that firefighters — and in some cases trained occupants — can attack a fire with hoses. Landing valves for fire brigade use are normally located in or next to the protected stairs, while hose reels and cabinets give occupants a first-aid firefighting option. External fire hydrants and a fire brigade inlet (Siamese connection) allow the fire service to supply or boost the system from their own trucks.",
+      },
+      { type: "h2", text: "Fire alarm and detection" },
+      {
+        type: "p",
+        text: "The fire alarm system (designed to NFPA 72 or an equivalent standard such as BS 5839) detects a fire early and warns occupants. Smoke detectors suit most rooms; heat detectors suit kitchens, car parks and dusty areas; beam and aspirating detectors suit atriums, warehouses and server rooms. Manual call points, sounders and visual alarms complete the system, and addressable panels show exactly which device has operated.",
+      },
+      {
+        type: "p",
+        text: "Much of the value of the fire alarm lies in its interfaces with other MEP systems. On alarm, the system typically:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Shuts down air-handling units that could spread smoke, and closes smoke dampers.",
+          "Starts stair pressurisation and smoke extract fans.",
+          "Brings lifts to the ground floor (lift homing) and releases door hold-open devices.",
+          "Signals sprinkler flow switches, valve tamper switches and fire pump status to the panel.",
+        ],
+      },
+      {
+        type: "p",
+        text: "These interfaces are designed jointly with the mechanical engineer — the same AHUs and fans that come out of the [HVAC load calculation](/blog/hvac-cooling-load-calculation-mistakes/) must be listed in a cause-and-effect matrix and tested before handover.",
+      },
+      { type: "h2", text: "Special suppression systems" },
+      {
+        type: "ul",
+        items: [
+          "Clean-agent systems (NFPA 2001), using agents such as HFC-227ea or FK-5-1-12, protect server rooms, control rooms and archives where water would cause damage. The room must be sealed well enough to hold the agent concentration.",
+          "Wet-chemical systems protect commercial kitchen hoods and ducts, where cooking-oil fires cannot be fought safely with water.",
+          "CO2 and water-mist systems are used for specific risks such as generator rooms and electrical equipment, with careful attention to occupant safety.",
+          "Portable fire extinguishers (NFPA 10) of the right type and size are still required throughout the building.",
+        ],
+      },
+      { type: "h2", text: "Smoke control and stair pressurisation" },
+      {
+        type: "p",
+        text: "Smoke, not flame, causes most fire deaths. Smoke control systems keep escape routes usable: stair and lift-lobby pressurisation fans push clean air into protected routes so smoke cannot enter, while smoke extract systems remove smoke from atriums, malls and basements. In car parks, jet-fan ventilation systems clear smoke towards extract points to help firefighters reach the fire. These systems must be powered from fire-rated circuits and backed by standby power.",
+      },
+      {
+        type: "callout",
+        title: "Rooftop solar and firefighters",
+        text: "PV modules stay live whenever light falls on them. If the building has a rooftop array, provide clear labelling, rapid DC isolation and safe access paths — see our guide to [integrating rooftop solar PV](/blog/rooftop-solar-pv-integration-commercial-buildings/).",
+      },
+      { type: "h2", text: "Codes and standards used in Pakistan" },
+      {
+        type: "p",
+        text: "In Pakistan, fire protection design is guided by the Building Code of Pakistan (Fire Safety Provisions 2016) and the requirements of the local building authority and fire service, with NFPA standards widely used for detailed design. The documents engineers refer to most often include:",
+      },
+      {
+        type: "ul",
+        items: [
+          "NFPA 101 — Life Safety Code: means of escape, occupancy classification and which systems each building needs.",
+          "NFPA 13 — installation of sprinkler systems.",
+          "NFPA 14 — standpipe and hose systems.",
+          "NFPA 20 — stationary fire pumps.",
+          "NFPA 72 — fire alarm and signalling.",
+          "NFPA 10 — portable fire extinguishers.",
+          "NFPA 25 — inspection, testing and maintenance of water-based systems.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Many insurers and international clients also require FM Global data sheets or UL/FM-listed equipment, so confirm the applicable standards with the client and authority at the start of the project.",
+      },
+      { type: "h2", text: "Common design mistakes" },
+      {
+        type: "ol",
+        items: [
+          "Fire water reserve shared with domestic water, so daily use empties it.",
+          "Sprinkler heads obstructed by ducts, beams or cable trays after installation.",
+          "Hydraulic calculations not updated after layout changes on site.",
+          "Non-listed pumps, valves or sprinkler heads substituted to save cost.",
+          "Fire pump power supply that can be switched off with normal building power.",
+          "Fire alarm interfaces (AHU shutdown, dampers, lifts) shown on drawings but never tested.",
+          "Penetrations through fire-rated walls and slabs left without fire-stopping.",
+        ],
+      },
+      { type: "h2", text: "Inspection, testing and maintenance" },
+      {
+        type: "p",
+        text: "A fire system that has not been tested cannot be trusted. NFPA 25 sets out weekly, monthly, quarterly and annual inspection, testing and maintenance tasks for water-based systems — for example, regular no-flow (churn) runs of fire pumps (weekly for diesel-driven pumps), checks that control valves are open and locked, and annual full-flow pump tests. Fire alarm systems need periodic testing of every detector and interface under NFPA 72. Keep a written log: it protects lives, and it is often the first document an insurer or authority asks for.",
+      },
+      {
+        type: "quote",
+        text: "Fire protection systems spend years doing nothing — so that, for a few critical minutes, they work perfectly.",
+      },
+      {
+        type: "p",
+        text: "Fire protection is also a strong specialisation for young engineers: NFPA-based skills are in demand on projects in Pakistan and the Gulf. Our [MEP engineering career guide](/blog/mep-engineering-career-guide-pakistan/) explains how to build towards it.",
+      },
+      {
+        type: "cta",
+        text: "MEP Society organises seminars and site visits on fire protection, sprinkler design and life safety with practising engineers in Lahore.",
+        href: "/events/",
+        label: "View upcoming events",
+      },
+    ],
+  },
   {
     slug: "hvac-cooling-load-calculation-mistakes",
     seoTitle: "HVAC Cooling Load Calculation: 7 Common Mistakes",
@@ -45,7 +226,7 @@ const posts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "The cooling load calculation is the foundation of every HVAC design. Equipment selection, duct and pipe sizing, electrical supply and even the building's long-term energy bill all depend on it. Yet in day-to-day practice, load calculations are often rushed, copied from a previous project, or replaced entirely by rules of thumb.",
+        text: "The cooling load calculation is the foundation of every [HVAC design](/blog/what-is-mep-engineering/#what-does-each-mep-discipline-cover). Equipment selection, duct and pipe sizing, electrical supply and even the building's long-term energy bill all depend on it. Yet in day-to-day practice, load calculations are often rushed, copied from a previous project, or replaced entirely by rules of thumb.",
       },
       {
         type: "p",
@@ -95,7 +276,7 @@ const posts: BlogPost[] = [
       { type: "h2", text: "6. Stacking safety factors" },
       {
         type: "p",
-        text: "A 10% margin on the load, another 10% on the equipment selection, and \"one size up\" by the contractor quickly add up to 30% or more of oversizing. Oversized equipment cycles on and off, removes less moisture, wears out faster and costs more to buy and run.",
+        text: "A 10% margin on the load, another 10% on the equipment selection, and \"one size up\" by the contractor quickly add up to 30% or more of oversizing. Oversized equipment cycles on and off, removes less moisture, wears out faster and costs more to buy and run. Bigger plant also means bigger ducts and pipes that are harder to fit into the ceiling during [MEP coordination](/blog/mep-coordination-bim-clash-detection/).",
       },
       {
         type: "callout",
@@ -109,7 +290,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Equally, most systems spend the vast majority of their operating hours at part-load. Selecting equipment with good part-load efficiency — such as variable-speed compressors and pumps — often matters more to annual energy use than the full-load rating.",
+        text: "Equally, most systems spend the vast majority of their operating hours at part-load. Selecting equipment with good part-load efficiency — such as variable-speed compressors and pumps — often matters more to annual energy use than the full-load rating. Because cooling demand peaks in daytime, [rooftop solar PV](/blog/rooftop-solar-pv-integration-commercial-buildings/) can offset a useful share of that running cost.",
       },
       { type: "h2", text: "A quick checklist before you issue the calculation" },
       {
@@ -118,7 +299,7 @@ const posts: BlogPost[] = [
           "Design conditions are taken from published climatic data for the site.",
           "Each façade and each zone is modelled separately.",
           "Sensible and latent loads are reported separately with SHR.",
-          "Ventilation rates are calculated per standard and documented.",
+          "Ventilation rates are calculated per standard and documented, and AHUs that must shut down on fire alarm are identified (see our [fire protection guide](/blog/fire-protection-systems-buildings-guide/#fire-alarm-and-detection)).",
           "Only one safety factor is applied, and it is clearly stated.",
           "Central plant is sized on block load, not the sum of peaks.",
           "The result has been sanity-checked against a rule of thumb.",
@@ -131,7 +312,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "MEP Society runs hands-on trainings on cooling load calculation and duct design for engineers in Lahore. See the next session or arrange in-house training for your team.",
-        href: "/events",
+        href: "/events/",
         label: "View upcoming trainings",
       },
     ],
@@ -151,7 +332,7 @@ const posts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "Falling groundwater levels in Lahore and other large cities have been widely reported, and new high-rise developments place concentrated demand on already stressed supplies. Plumbing design decisions made at the drawing board can reduce a building's water consumption significantly for its entire life — often at little or no extra cost.",
+        text: "Falling groundwater levels in Lahore and other large cities have been widely reported, and new high-rise developments place concentrated demand on already stressed supplies. [Plumbing design](/blog/what-is-mep-engineering/#what-does-each-mep-discipline-cover) decisions made at the drawing board can reduce a building's water consumption significantly for its entire life — often at little or no extra cost.",
       },
       {
         type: "p",
@@ -200,7 +381,7 @@ const posts: BlogPost[] = [
       {
         type: "callout",
         title: "Design tip",
-        text: "Plan a separate non-potable riser from the start. Retrofitting dual piping into a completed tower is expensive and disruptive; including it at design stage costs comparatively little.",
+        text: "Plan a separate non-potable riser from the start, and reserve its shaft space during [BIM coordination](/blog/mep-coordination-bim-clash-detection/). Retrofitting dual piping into a completed tower is expensive and disruptive; including it at design stage costs comparatively little.",
       },
       { type: "h2", text: "Metering and leak detection" },
       {
@@ -215,7 +396,7 @@ const posts: BlogPost[] = [
       { type: "h2", text: "Booster pumps with variable-speed drives" },
       {
         type: "p",
-        text: "Most high-rise buildings rely on booster pump sets. Variable-speed booster sets match pump output to actual demand, maintaining steady pressure while using far less energy than fixed-speed pumps cycling against a pressure switch. Combined with correct zoning, they also reduce pressure fluctuations at fixtures.",
+        text: "Most high-rise buildings rely on booster pump sets. Variable-speed booster sets match pump output to actual demand, maintaining steady pressure while using far less energy than fixed-speed pumps cycling against a pressure switch. Combined with correct zoning, they also reduce pressure fluctuations at fixtures. Fire-fighting water is a separate system with its own listed fire pumps and protected reserve — see our [guide to fire protection systems](/blog/fire-protection-systems-buildings-guide/#fire-pumps-and-water-storage).",
       },
       {
         type: "quote",
@@ -224,7 +405,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "MEP Society's plumbing seminars cover pressure zoning, pump selection and water-reuse systems with real project case studies.",
-        href: "/events",
+        href: "/events/",
         label: "See upcoming seminars",
       },
     ],
@@ -244,7 +425,7 @@ const posts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "Rising electricity tariffs and falling module prices have made rooftop solar PV a common requirement on commercial buildings. But a PV system is not simply \"panels plus inverter\". To be safe, compliant and productive for 25 years, it must be designed as an integrated part of the building's electrical system.",
+        text: "Rising electricity tariffs and falling module prices have made rooftop solar PV a common requirement on commercial buildings. But a PV system is not simply \"panels plus inverter\". To be safe, compliant and productive for 25 years, it must be designed as an integrated part of the building's [electrical system](/blog/what-is-mep-engineering/#what-does-each-mep-discipline-cover).",
       },
       {
         type: "p",
@@ -259,14 +440,14 @@ const posts: BlogPost[] = [
         type: "ul",
         items: [
           "Identify the daytime base load — this is the portion solar can offset directly.",
-          "Check for seasonal variation, especially the summer cooling peak.",
+          "Check for seasonal variation, especially the summer [cooling peak](/blog/hvac-cooling-load-calculation-mistakes/).",
           "Note any generator or UPS systems that the PV must coordinate with.",
         ],
       },
       { type: "h2", text: "Roof assessment and structural checks" },
       {
         type: "p",
-        text: "Available roof area is usually the real limit on system size. Account for setbacks, access walkways, rooftop plant (chillers, cooling towers, water tanks) and shading from parapets and neighbouring structures. A structural engineer should confirm that the roof can carry the additional dead load and wind uplift of the mounting system.",
+        text: "Available roof area is usually the real limit on system size. Account for setbacks, access walkways, rooftop plant (chillers, cooling towers, water tanks) and shading from parapets and neighbouring structures. A structural engineer should confirm that the roof can carry the additional dead load and wind uplift of the mounting system. On larger projects, add the array, walkways and cable routes to the building's [BIM model](/blog/mep-coordination-bim-clash-detection/) so they are coordinated with rooftop plant.",
       },
       { type: "h2", text: "DC-side design" },
       {
@@ -299,7 +480,7 @@ const posts: BlogPost[] = [
       {
         type: "callout",
         title: "Safety first",
-        text: "PV modules produce voltage whenever light falls on them — they cannot simply be switched off. Clear labelling, accessible DC isolators and trained personnel are essential for safe maintenance and fire-fighting.",
+        text: "PV modules produce voltage whenever light falls on them — they cannot simply be switched off. Clear labelling, accessible DC isolators and trained personnel are essential for safe maintenance and [fire-fighting](/blog/fire-protection-systems-buildings-guide/).",
       },
       { type: "h2", text: "Net metering and approvals" },
       {
@@ -326,7 +507,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "MEP Society hosts regular webinars on solar PV design and grid integration. Members get access to recordings and technical resources.",
-        href: "/membership",
+        href: "/membership/",
         label: "Become a member",
       },
     ],
@@ -355,7 +536,7 @@ const posts: BlogPost[] = [
       { type: "h2", text: "What does each MEP discipline cover?" },
       {
         type: "p",
-        text: "Mechanical engineering in buildings is mainly about heating, ventilation and air conditioning (HVAC) — keeping spaces at the right temperature and humidity, and supplying enough fresh air. It typically includes:",
+        text: "Mechanical engineering in buildings is mainly about heating, ventilation and air conditioning (HVAC) — keeping spaces at the right temperature and humidity, and supplying enough fresh air, all based on a careful [cooling load calculation](/blog/hvac-cooling-load-calculation-mistakes/). It typically includes:",
       },
       {
         type: "ul",
@@ -376,7 +557,7 @@ const posts: BlogPost[] = [
           "Power distribution: transformers, LV switchgear, distribution boards and cabling.",
           "Lighting design, emergency lighting and lighting controls.",
           "Standby power: generators, UPS and automatic transfer switches.",
-          "Earthing, lightning protection and, increasingly, solar PV.",
+          "Earthing, lightning protection and, increasingly, [rooftop solar PV](/blog/rooftop-solar-pv-integration-commercial-buildings/).",
           "Low-current (ELV) systems: fire alarm, data networks, CCTV and access control.",
         ],
       },
@@ -390,13 +571,13 @@ const posts: BlogPost[] = [
           "Cold and hot water supply, storage tanks and booster pumps.",
           "Drainage, soil and waste pipes, vents and sewage connections.",
           "Rainwater drainage and harvesting.",
-          "Water treatment, filtration and water-reuse systems.",
+          "Water treatment, filtration and [water-reuse systems](/blog/water-efficient-plumbing-design-high-rise-buildings/).",
         ],
       },
       {
         type: "callout",
         title: "MEP or MEPF?",
-        text: "Fire protection — sprinklers, hydrants, fire pumps and hose reels — is sometimes treated as part of mechanical or plumbing, and sometimes as a fourth discipline. That is why you will also see the term MEPF (Mechanical, Electrical, Plumbing and Fire).",
+        text: "[Fire protection](/blog/fire-protection-systems-buildings-guide/) — sprinklers, hydrants, fire pumps and hose reels — is sometimes treated as part of mechanical or plumbing, and sometimes as a fourth discipline. That is why you will also see the term MEPF (Mechanical, Electrical, Plumbing and Fire).",
       },
       { type: "h2", text: "Why MEP design matters" },
       {
@@ -416,7 +597,7 @@ const posts: BlogPost[] = [
           "Concept design: understand the brief, estimate loads and choose the main system types.",
           "Schematic design: size major plant, plan plant rooms, shafts and main routes.",
           "Detailed design: calculations, equipment schedules, specifications and drawings for every system.",
-          "Coordination: combine MEP, architectural and structural models to remove clashes before construction.",
+          "Coordination: combine MEP, architectural and structural models to [remove clashes before construction](/blog/mep-coordination-bim-clash-detection/).",
           "Construction and supervision: review shop drawings and material submittals, inspect installation.",
           "Testing and commissioning: verify that every system performs as designed before handover.",
         ],
@@ -439,7 +620,7 @@ const posts: BlogPost[] = [
       { type: "h2", text: "Careers in MEP engineering" },
       {
         type: "p",
-        text: "MEP is one of the most in-demand fields in construction. Engineers work as design consultants, site and execution engineers, BIM coordinators, commissioning engineers, facility managers and application engineers for equipment manufacturers. Mechanical and electrical engineering graduates usually enter the field, and many build long careers in Pakistan and abroad.",
+        text: "MEP is one of the most in-demand fields in construction. Engineers work as design consultants, site and execution engineers, BIM coordinators, commissioning engineers, facility managers and application engineers for equipment manufacturers. Mechanical and electrical engineering graduates usually enter the field, and many build long careers in Pakistan and abroad. Our [MEP career guide for Pakistan](/blog/mep-engineering-career-guide-pakistan/) covers the roles, skills and a five-year roadmap in detail.",
       },
       {
         type: "quote",
@@ -448,7 +629,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "New to MEP? MEP Society connects students and young engineers with experienced professionals through seminars, trainings and mentoring.",
-        href: "/membership",
+        href: "/membership/",
         label: "Join MEP Society",
       },
     ],
@@ -468,7 +649,7 @@ const posts: BlogPost[] = [
     content: [
       {
         type: "p",
-        text: "Every building needs cooling, power, water and fire safety — so skilled MEP engineers are needed on almost every construction project. For mechanical and electrical engineering graduates, MEP offers a clear, practical career path with opportunities in design, construction, operations and sales, both in Pakistan and internationally.",
+        text: "Every building needs cooling, power, water and fire safety — so skilled [MEP engineers](/blog/what-is-mep-engineering/) are needed on almost every construction project. For mechanical and electrical engineering graduates, MEP offers a clear, practical career path with opportunities in design, construction, operations and sales, both in Pakistan and internationally.",
       },
       {
         type: "p",
@@ -478,7 +659,7 @@ const posts: BlogPost[] = [
       {
         type: "ul",
         items: [
-          "Mechanical engineers — HVAC, plumbing and fire-fighting systems.",
+          "Mechanical engineers — HVAC, plumbing and [fire-fighting systems](/blog/fire-protection-systems-buildings-guide/).",
           "Electrical engineers — power distribution, lighting, low-current and renewable systems.",
           "Civil and architectural engineers — often in plumbing, drainage or coordination roles.",
           "Diploma holders (DAE) — as technologists, draughtspersons, supervisors and technicians.",
@@ -495,7 +676,7 @@ const posts: BlogPost[] = [
         items: [
           "Design engineer (consultancy): calculations, system selection, drawings and specifications.",
           "Site / execution engineer (contractor): installation, supervision, quality and progress.",
-          "BIM modeller and coordinator: 3D models, clash detection and coordinated drawings.",
+          "BIM modeller and coordinator: 3D models, [clash detection](/blog/mep-coordination-bim-clash-detection/) and coordinated drawings.",
           "Estimation and procurement: quantity take-off, costing, tendering and vendor management.",
           "Testing and commissioning engineer: verifying that systems perform as designed.",
           "Facility management / O&M: operating and maintaining building systems efficiently.",
@@ -515,7 +696,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Software is a tool, not a substitute for fundamentals. Employers value engineers who understand why a duct, cable or pipe is sized the way it is — and can check a software result by hand.",
+        text: "Software is a tool, not a substitute for fundamentals. Employers value engineers who understand why a duct, cable or pipe is sized the way it is — and can check a software result by hand. Knowing the [common cooling load calculation mistakes](/blog/hvac-cooling-load-calculation-mistakes/) is worth more than knowing which button to press.",
       },
       { type: "h2", text: "Certifications that add value" },
       {
@@ -545,7 +726,7 @@ const posts: BlogPost[] = [
           "Build a portfolio of small design exercises — a load calculation, a riser diagram, a lighting layout.",
           "Spend time on site: seeing installations is the fastest way to understand design decisions.",
           "Learn codes and standards early; they are the language of the industry.",
-          "Network with practising engineers at seminars, trainings and professional societies.",
+          "Network with practising engineers at [seminars and trainings](/events/) and professional societies.",
         ],
       },
       {
@@ -555,7 +736,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "Student or young engineer? MEP Society's student membership gives you trainings, mentoring and a network of practising MEP professionals.",
-        href: "/membership",
+        href: "/membership/",
         label: "Explore membership",
       },
     ],
@@ -579,7 +760,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "MEP coordination is the process of fitting all services together, with the architecture and structure, before construction. Building Information Modelling (BIM) has made this process far more reliable.",
+        text: "MEP coordination is the process of fitting all [MEP services](/blog/what-is-mep-engineering/) together, with the architecture and structure, before construction. Building Information Modelling (BIM) has made this process far more reliable.",
       },
       { type: "h2", text: "Why clashes happen" },
       {
@@ -620,10 +801,10 @@ const posts: BlogPost[] = [
         type: "ol",
         items: [
           "Gravity drainage — it depends on slope and cannot easily move up or down.",
-          "Large ducts — they take the most space and have limited flexibility.",
+          "Large ducts — they take the most space and have limited flexibility; their size comes straight from the [cooling load calculation](/blog/hvac-cooling-load-calculation-mistakes/).",
           "Cable trays and busbars — they need bending radius and separation from water services.",
-          "Sprinkler mains and branches.",
-          "Pressurised water pipes — they are the easiest to reroute.",
+          "[Sprinkler](/blog/fire-protection-systems-buildings-guide/#sprinkler-systems-types-and-hazard-classes) mains and branches — heads must keep clear spray patterns below ducts and lights.",
+          "Pressurised water pipes, such as [domestic water and booster lines](/blog/water-efficient-plumbing-design-high-rise-buildings/) — they are the easiest to reroute.",
         ],
       },
       {
@@ -653,7 +834,7 @@ const posts: BlogPost[] = [
       {
         type: "cta",
         text: "Want to learn Revit MEP and clash detection workflows? Follow MEP Society's events for BIM trainings and workshops.",
-        href: "/events",
+        href: "/events/",
         label: "View upcoming events",
       },
     ],
@@ -675,7 +856,7 @@ export function getPost(slug: string) {
 
 export function readingTime(post: BlogPost) {
   const words = post.content
-    .map((b) => ("text" in b ? b.text : b.items.join(" ")))
+    .map((b) => ("text" in b ? b.text : b.items.join(" ")).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"))
     .join(" ")
     .split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));
