@@ -106,7 +106,7 @@ const organizationJsonLd = {
   ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Plot 797, G4, Johar Town, ASHRAE CPC Steps Learning Center",
+    streetAddress: "Plot 797, G4, Johar Town — ASHRAE CPC Steps Learning Center",
     addressLocality: "Lahore",
     addressRegion: "Punjab",
     addressCountry: "PK",

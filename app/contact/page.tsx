@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Contact Us – Johar Town, Lahore",
   path: "/contact",
   description:
-    "Contact MEP Society for membership, training, events or sponsorship. Visit us at ASHRAE CPC Steps Learning Center, Johar Town, Lahore or call +92 323 0045613.",
+    "Contact MEP Society for membership, training, events or sponsorship. Visit us at Plot 797, G4, Johar Town, Lahore (ASHRAE CPC Steps Learning Center) or call +92 323 0045613.",
   keywords: ["contact MEP Society", "MEP Society Lahore", "MEP Johar Town"],
 });
 

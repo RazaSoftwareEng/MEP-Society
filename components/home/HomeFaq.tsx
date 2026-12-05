@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "Where is MEP Society located?",
-    a: "MEP Society is based at the ASHRAE CPC Steps Learning Center, Plot 797, G4, Johar Town, Lahore, Pakistan. You can call or WhatsApp us on +92 323 0045613 or email info@mep.org.pk.",
+    a: "MEP Society is based at Plot 797, G4, Johar Town, Lahore — ASHRAE CPC Steps Learning Center, Pakistan. You can call or WhatsApp us on +92 323 0045613 or email info@mep.org.pk.",
   },
   {
     q: "Does MEP Society offer HVAC and MEP trainings in Lahore?",
