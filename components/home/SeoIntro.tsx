@@ -42,7 +42,7 @@ export default function SeoIntro() {
               <p>
                 <strong className="text-navy-900">MEP Society</strong> is a professional forum for{" "}
                 <strong className="text-navy-900">Mechanical, Electrical and Plumbing (MEP) engineers</strong> in
-                Pakistan, based in Johar Town, Lahore. We bring together design consultants, contractors, manufacturers,
+                Pakistan, with our head office in Johar Town, Lahore and members in Karachi, Lahore, Faisalabad, Multan and Islamabad. We bring together design consultants, contractors, manufacturers,
                 facility managers and engineering students to share knowledge and raise the standard of building
                 services engineering.
               </p>

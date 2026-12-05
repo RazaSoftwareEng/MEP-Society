@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import SimpleForm from "@/components/SimpleForm";
 import { PageHeader, SectionHeading } from "@/components/ui";
 import { site } from "@/lib/data";
@@ -9,14 +9,14 @@ export const metadata: Metadata = pageMetadata({
   title: "Contact Us – Johar Town, Lahore",
   path: "/contact",
   description:
-    "Contact MEP Society for membership, training, events or sponsorship. Visit us at Plot 797, G4, Johar Town, Lahore (ASHRAE CPC Steps Learning Center) or call +92 323 0045613.",
-  keywords: ["contact MEP Society", "MEP Society Lahore", "MEP Johar Town"],
+    "Contact MEP Society in Karachi, Lahore, Faisalabad, Multan and Islamabad. Head office: 797, Block G4, Johar Town, Lahore. Call +92 323 0045613.",
+  keywords: ["contact MEP Society", "MEP Society Lahore", "MEP Johar Town", "MEP Society Karachi", "MEP Society Islamabad", "MEP Society Faisalabad", "MEP Society Multan"],
 });
 
-const mapQuery = encodeURIComponent("Plot 797, G4, Johar Town, Lahore, Pakistan");
+const mapQuery = encodeURIComponent("797 Block G4, Johar Town, Lahore, Pakistan");
 
 const info = [
-  { icon: MapPin, label: "Our Office", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}` },
+  { icon: MapPin, label: "Head Office", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}` },
   { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
   { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: site.whatsappHref },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
@@ -47,6 +47,15 @@ export default function ContactPage() {
                   </div>
                 </a>
               ))}
+              <div className="flex gap-4 rounded-2xl bg-slate-50 p-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white">
+                  <Building2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-semibold text-navy-900">Our Cities</p>
+                  <p className="text-sm text-slate-500">{site.cities.join(" · ")}</p>
+                </div>
+              </div>
             </div>
             <iframe
               title="MEP Society office location"

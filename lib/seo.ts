@@ -38,6 +38,10 @@ export const baseKeywords = [
   "MEP Lahore",
   "MEP engineering",
   "MEP training Lahore",
+  "MEP Karachi",
+  "MEP Islamabad",
+  "MEP Faisalabad",
+  "MEP Multan",
   "professional development",
   "engineering networking",
 ];

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/data";
 import { Skyline, SocialIcons } from "./ui";
 import NewsletterForm from "./NewsletterForm";
@@ -37,6 +37,10 @@ export default function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-lime" /> {site.address}
+            </li>
+            <li className="flex gap-3">
+              <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-lime" />
+              <span>{site.cities.join(" · ")}</span>
             </li>
             <li>
               <a href={site.phoneHref} className="flex gap-3 hover:text-brand-lime">

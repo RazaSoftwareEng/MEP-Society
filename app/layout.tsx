@@ -92,7 +92,7 @@ const organizationJsonLd = {
   image: `${siteUrl}${ogImage.url}`,
   email: site.email,
   telephone: site.phone,
-  areaServed: { "@type": "Country", name: "Pakistan" },
+  areaServed: [{ "@type": "Country", name: "Pakistan" }, ...site.cities.map((name) => ({ "@type": "City", name }))],
   knowsAbout: ["HVAC", "Electrical engineering", "Plumbing", "Building services", "Energy efficiency", "Solar PV"],
   contactPoint: [
     {
@@ -106,7 +106,7 @@ const organizationJsonLd = {
   ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Plot 797, G4, Johar Town — ASHRAE CPC Steps Learning Center",
+    streetAddress: "797, 1st Floor, Block G4, Johar Town",
     addressLocality: "Lahore",
     addressRegion: "Punjab",
     addressCountry: "PK",
