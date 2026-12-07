@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, MessageCircle } from "lucide-react";
+import { site } from "@/lib/data";
+import { openWhatsApp, sendEmailCopy, whatsappUrl } from "@/lib/whatsapp";
 
 export type Field = {
   name: string;
@@ -12,9 +14,15 @@ export type Field = {
   required?: boolean;
 };
 
+const titles = {
+  contact: "New Contact Message",
+  membership: "New Membership Application",
+};
+
 /**
- * Posts the form to /api/contact.php (a PHP mailer deployed with the static site),
- * which emails it to info@mep.org.pk.
+ * On submit, opens WhatsApp with all the details pre-filled for the society's number
+ * (works on any host, including Vercel). A copy is also emailed to info@mep.org.pk
+ * through /api/contact.php where PHP is available (mep.org.pk).
  */
 export default function SimpleForm({
   fields,
@@ -25,16 +33,25 @@ export default function SimpleForm({
   submitLabel: string;
   form: "contact" | "membership";
 }) {
-  const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  const [waLink, setWaLink] = useState("");
 
-  if (sent) {
+  if (waLink) {
     return (
       <div className="flex flex-col items-center rounded-2xl bg-green-50 p-10 text-center">
         <CheckCircle2 className="h-12 w-12 text-brand-green" />
-        <p className="mt-4 text-lg font-semibold text-navy-900">Thank you!</p>
-        <p className="text-sm text-slate-500">We have received your submission and will be in touch soon.</p>
+        <p className="mt-4 text-lg font-semibold text-navy-900">Almost done!</p>
+        <p className="mt-1 max-w-sm text-sm text-slate-600">
+          WhatsApp has opened with your details. Please tap <strong>Send</strong> in WhatsApp so our team receives
+          them.
+        </p>
+        <a
+          href={waLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-lg hover:brightness-110"
+        >
+          <MessageCircle className="h-4 w-4" /> Open WhatsApp again
+        </a>
       </div>
     );
   }
@@ -44,25 +61,27 @@ export default function SimpleForm({
 
   return (
     <form
-      onSubmit={async (e) => {
+      onSubmit={(e) => {
         e.preventDefault();
-        setSending(true);
-        setError("");
-        try {
-          const data = Object.fromEntries(new FormData(e.currentTarget));
-          const res = await fetch("/api/contact.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...data, form }),
-          });
-          const json = await res.json().catch(() => ({}));
-          if (res.ok && json.success) setSent(true);
-          else setError(json.error || "Something went wrong. Please try again.");
-        } catch {
-          setError("Could not send. Please check your connection and try again.");
-        } finally {
-          setSending(false);
+        const data = new FormData(e.currentTarget);
+        const value = (k: string) => String(data.get(k) ?? "").trim();
+
+        // Honeypot filled in = bot: pretend success, send nothing.
+        if (value("website")) {
+          setWaLink(whatsappUrl(""));
+          return;
         }
+
+        const lines = fields
+          .filter((f) => value(f.name))
+          .map((f) => (f.type === "textarea" ? `*${f.label}:*\n${value(f.name)}` : `*${f.label}:* ${value(f.name)}`));
+        const text = [`*${titles[form]} – ${site.name}*`, "", ...lines, "", "_Sent from mep.org.pk_"].join("\n");
+        const url = whatsappUrl(text);
+
+        // Open WhatsApp first (still inside the user's tap, so it isn't blocked).
+        openWhatsApp(url);
+        sendEmailCopy({ ...Object.fromEntries(data), form });
+        setWaLink(url);
       }}
       className="grid gap-5 sm:grid-cols-2"
     >
@@ -89,16 +108,11 @@ export default function SimpleForm({
       ))}
       {/* Honeypot for spam bots: hidden from real visitors */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
-      {error && (
-        <p role="alert" className="text-sm text-red-600 sm:col-span-2">
-          {error}
-        </p>
-      )}
-      <button
-        disabled={sending}
-        className="rounded-full bg-brand-gradient px-8 py-3 text-sm font-semibold text-white shadow-lg hover:brightness-110 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
-      >
-        {sending ? "Sending…" : submitLabel}
+      <p className="flex items-center gap-2 text-xs text-slate-500 sm:col-span-2">
+        <MessageCircle className="h-4 w-4 text-[#25D366]" /> Your details will open in WhatsApp — just tap Send.
+      </p>
+      <button className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-gradient px-8 py-3 text-sm font-semibold text-white shadow-lg hover:brightness-110 sm:col-span-2 sm:justify-self-start">
+        <MessageCircle className="h-4 w-4" /> {submitLabel}
       </button>
     </form>
   );

@@ -7,6 +7,8 @@ export const site = {
   pillars: ["Connect", "Transition", "Sustain"],
   phone: "+92 323 0045613",
   phoneHref: "tel:+923230045613",
+  /** WhatsApp number (country code, no +) that receives form submissions */
+  whatsappNumber: "923230045613",
   whatsappHref: "https://wa.me/923230045613?text=Hello%20MEP%20Society%2C%20I%20would%20like%20to%20know%20more.",
   email: "info@mep.org.pk",
   address: "797, 1st Floor, Block G4, Johar Town, Lahore",
