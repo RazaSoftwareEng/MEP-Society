@@ -17,6 +17,9 @@ import JsonLd from "@/components/JsonLd";
 import SeoIntro from "@/components/home/SeoIntro";
 import HomeFaq from "@/components/home/HomeFaq";
 
+/** Board section is hidden until the real member names and photos are ready. Set to true to show it again. */
+const SHOW_BOARD = false;
+
 export const metadata: Metadata = pageMetadata({
   path: "/",
   description: defaultDescription,
@@ -97,15 +100,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading eyebrow="Leadership" title="Board of Governors" subtitle="2026 – 2027" />
-          <BoardGrid limit={8} />
-          <div className="mt-12 text-center">
-            <ButtonLink href="/board">Full Board & Committees</ButtonLink>
+      {SHOW_BOARD && (
+        <section className="py-24">
+          <div className="mx-auto max-w-7xl px-4">
+            <SectionHeading eyebrow="Leadership" title="Board of Governors" subtitle="2026 – 2027" />
+            <BoardGrid limit={8} />
+            <div className="mt-12 text-center">
+              <ButtonLink href="/board">Full Board & Committees</ButtonLink>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <HomeFaq />
 

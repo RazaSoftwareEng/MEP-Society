@@ -17,6 +17,8 @@ export const googleSiteVerification =
 export const bingSiteVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "";
 
 export const defaultTitle = "MEP Society Pakistan – Forum for MEP Engineers in Lahore";
+/** Title shown on link previews (Facebook, WhatsApp, LinkedIn, X) for the home page. */
+export const shareTitle = `${site.name} | ${site.tagline}`;
 export const defaultDescription =
   "Join Pakistan's forum for Mechanical, Electrical & Plumbing engineers. HVAC & MEP trainings, seminars, site visits and networking in Lahore. Become a member.";
 
@@ -84,7 +86,7 @@ export function pageMetadata({
   path: string;
   keywords?: string[];
 }): Metadata {
-  const fullTitle = title ? `${title} | ${site.name}` : defaultTitle;
+  const fullTitle = title ? `${title} | ${site.name}` : shareTitle;
   return {
     title: title ?? { absolute: defaultTitle },
     description,
