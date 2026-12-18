@@ -92,7 +92,7 @@ const organizationJsonLd = {
   logo: `${siteUrl}/icon-512.png`,
   image: `${siteUrl}${ogImage.url}`,
   email: site.email,
-  telephone: site.phone,
+  telephone: [site.phone, site.phone2],
   areaServed: [{ "@type": "Country", name: "Pakistan" }, ...site.cities.map((name) => ({ "@type": "City", name }))],
   knowsAbout: ["HVAC", "Electrical engineering", "Plumbing", "Building services", "Energy efficiency", "Solar PV"],
   contactPoint: [
@@ -100,6 +100,14 @@ const organizationJsonLd = {
       "@type": "ContactPoint",
       contactType: "customer support",
       telephone: "+92-323-0045613",
+      email: site.email,
+      areaServed: "PK",
+      availableLanguage: ["English", "Urdu"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: "+92-334-6070617",
       email: site.email,
       areaServed: "PK",
       availableLanguage: ["English", "Urdu"],

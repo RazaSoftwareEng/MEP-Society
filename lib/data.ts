@@ -7,6 +7,9 @@ export const site = {
   pillars: ["Connect", "Transition", "Sustain"],
   phone: "+92 323 0045613",
   phoneHref: "tel:+923230045613",
+  /** Second contact number */
+  phone2: "+92 334 6070617",
+  phone2Href: "tel:+923346070617",
   /** WhatsApp number (country code, no +) that receives form submissions */
   whatsappNumber: "923230045613",
   whatsappHref: "https://wa.me/923230045613?text=Hello%20MEP%20Society%2C%20I%20would%20like%20to%20know%20more.",
