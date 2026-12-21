@@ -26,7 +26,7 @@ export function FeaturedEvent() {
         <div className="space-y-4">
           {[
             { icon: CalendarDays, label: "Date", value: "18–19 February 2027" },
-            { icon: MapPin, label: "Venue", value: "Expo Centre, Lahore" },
+            { icon: MapPin, label: "Venue", value: "Faletti's Hotel, Lahore" },
             { icon: Users, label: "Expected", value: "2,000+ Attendees · 60+ Exhibitors" },
           ].map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-center gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur">
