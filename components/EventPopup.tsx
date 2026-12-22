@@ -3,27 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { mepConnect } from "@/lib/data";
 
-const STORAGE_KEY = "mep-connect-2027-popup-seen";
-
-/** Shows the MEP Connect 2027 flyer once per browser session, until the event day has passed. */
+/**
+ * Shows the MEP Connect 2027 flyer every time the homepage is opened or refreshed, until the event day has passed.
+ * It does not show on other pages, or when moving back to the homepage from inside the site
+ * (this component lives in the root layout, so the check below runs only on a full page load).
+ */
 export default function EventPopup() {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname !== "/") return;
     // Stop showing the popup after the event day
     const eventOver = new Date() > new Date(`${mepConnect.date}T23:59:59+05:00`);
     if (eventOver) return;
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-    } catch {
-      // storage blocked: still show the popup
-    }
     const t = setTimeout(() => setOpen(true), 700);
     return () => clearTimeout(t);
+    // Run on the first (full) page load only, not on in-site navigation
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -41,11 +43,6 @@ export default function EventPopup() {
 
   function close() {
     setOpen(false);
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // ignore
-    }
   }
 
   if (!open) return null;

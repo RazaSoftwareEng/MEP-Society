@@ -50,18 +50,6 @@ export default function AboutPage() {
                 industry.
               </p>
             </div>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                ["1,500+", "Members"],
-                ["120+", "Events held"],
-                ["10+", "Years of service"],
-              ].map(([n, l]) => (
-                <div key={l} className="rounded-2xl bg-slate-50 p-5 text-center">
-                  <p className="text-gradient text-3xl font-extrabold">{n}</p>
-                  <p className="text-sm text-slate-500">{l}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

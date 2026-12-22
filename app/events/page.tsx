@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import EventsExplorer from "@/components/EventsExplorer";
+import EventSpeakers from "@/components/EventSpeakers";
+import EventAgenda from "@/components/EventAgenda";
 import { FeaturedEvent } from "@/components/home/FeaturedEvent";
 import JsonLd from "@/components/JsonLd";
 import { PageHeader, SectionHeading } from "@/components/ui";
@@ -48,17 +50,22 @@ export default function EventsPage() {
     <>
       {eventsAreConfirmed && <JsonLd data={eventsJsonLd} />}
       <PageHeader title="Events & Activities" crumb="Events" path="/events" />
-      <section className="bg-slate-50 py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading
-            eyebrow="Calendar"
-            title="Recent & Upcoming Events"
-            subtitle="Filter by type to find seminars, trainings, webinars, site visits and conferences."
-          />
-          <EventsExplorer />
-        </div>
-      </section>
       <FeaturedEvent />
+      <EventSpeakers />
+      <EventAgenda />
+      {/* The calendar only adds something when there is more than one event to list */}
+      {events.length > 1 && (
+        <section className="py-24">
+          <div className="mx-auto max-w-7xl px-4">
+            <SectionHeading
+              eyebrow="Calendar"
+              title="Recent & Upcoming Events"
+              subtitle="Filter by type to find seminars, trainings, webinars, site visits and conferences."
+            />
+            <EventsExplorer />
+          </div>
+        </section>
+      )}
     </>
   );
 }

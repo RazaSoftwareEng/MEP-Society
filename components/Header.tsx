@@ -9,7 +9,7 @@ import { announcements, navItems, site } from "@/lib/data";
 import { SocialIcons } from "./ui";
 
 /** Repeat the announcements so the scrolling ticker stays full even with a single item. */
-const tickerItems = Array.from({ length: Math.ceil(6 / Math.max(1, announcements.length)) }, () => announcements).flat();
+const tickerItems = Array.from({ length: Math.ceil(2 / Math.max(1, announcements.length)) }, () => announcements).flat();
 
 const navIcons = { users: Users, landmark: Landmark, history: History, calendar: Calendar, newspaper: Newspaper };
 
@@ -155,8 +155,9 @@ export default function Header() {
       {/* Announcement ticker */}
       <div className="flex overflow-hidden bg-brand-gradient text-sm text-white">
         <span className="z-10 shrink-0 bg-brand-lime px-4 py-2 font-bold text-navy-950">UPCOMING</span>
-        <div className="relative min-w-0 flex-1 overflow-hidden py-2">
-          <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
+        {/* Pauses while the cursor is over it (or a finger is on it), and for users who prefer reduced motion */}
+        <div className="group relative min-w-0 flex-1 overflow-hidden py-2">
+          <div className="flex w-max animate-marquee gap-12 whitespace-nowrap group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]">
             {[...tickerItems, ...tickerItems].map((a, i) => (
               <span key={i} className="flex items-center gap-3">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />

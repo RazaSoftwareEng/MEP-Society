@@ -17,6 +17,9 @@ export function FeaturedEvent() {
             <ButtonLink href={mepConnect.registerHref} variant="light">
               Register Now
             </ButtonLink>
+            <ButtonLink href="/events#agenda" variant="outline">
+              Agenda &amp; Speakers
+            </ButtonLink>
             <ButtonLink href="/contact" variant="outline">
               Become an Exhibitor
             </ButtonLink>

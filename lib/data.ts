@@ -58,6 +58,7 @@ export const mepConnect = {
   /** ISO date, used for structured data and to stop the popup after the event */
   date: "2027-01-09",
   dateLabel: "9 January 2027",
+  weekday: "Saturday",
   venue: "Faletti's Hotel, Lahore",
   time: "Programme starts 10:30 AM",
   fee: "PKR 5,000",
@@ -68,6 +69,110 @@ export const mepConnect = {
     "Hello MEP Society, I would like to register for MEP Connect 2027 (9 January 2027, Faletti's Hotel, Lahore).",
   )}`,
 };
+
+export type AgendaPerson = { name: string; org?: string };
+export type AgendaItem = {
+  time: string;
+  session: string;
+  speaker?: AgendaPerson;
+  /** Panel sessions: facilitator plus experts */
+  panel?: { facilitator: AgendaPerson; experts: AgendaPerson[] };
+  /** Lunch, tea and other breaks are highlighted */
+  isBreak?: boolean;
+};
+
+/** MEP Connect 2027 programme, from the official event agenda. */
+export const mepConnectAgenda: AgendaItem[] = [
+  { time: "11:00 AM – 11:20 AM", session: "Opening & Introduction", speaker: { name: "Mr. Farooq Saeed", org: "ACS-GHE" } },
+  { time: "11:20 AM – 11:30 AM", session: "Keynote Speaker Speech", speaker: { name: "Mr. Fahim I. Siddiqui", org: "FND" } },
+  {
+    time: "11:30 AM – 11:55 AM",
+    session: "Compressed Air 4.0: From Energy Losses to Smart, Sustainable & Reliable Industrial Air Systems",
+    speaker: { name: "Mr. Haris Javed", org: "AVS" },
+  },
+  { time: "11:55 AM – 12:15 PM", session: "Unlocking Hidden Energy Savings in Industrial Pumping Systems", speaker: { name: "Mr. Ali Raza", org: "KSB Pumps" } },
+  { time: "12:15 PM – 12:40 PM", session: "Beyond the Boiler: The Future of Industrial Steam Saving", speaker: { name: "Mr. Zaid Abdullah", org: "Spirax Sarco" } },
+  {
+    time: "12:40 PM – 1:10 PM",
+    session: "Beyond Extinguishers and Hydrants: Engineering Fire & Life Safety in Industrial Facilities",
+    speaker: { name: "Mr. Zafar Ahmed", org: "FND" },
+  },
+  { time: "1:10 PM – 2:10 PM", session: "Lunch + Namaz Break", isBreak: true },
+  { time: "2:10 PM – 2:20 PM", session: "Asset Integrity Management: Corrosion, Fatigue & Failure Prevention", speaker: { name: "Mr. Shahid", org: "DDFC" } },
+  { time: "2:20 PM – 2:50 PM", session: "From Energy Management to Energy Transformation", speaker: { name: "Mr. Tahir Raza", org: "FND" } },
+  {
+    time: "2:55 PM – 3:35 PM",
+    session: "Expert Roundtable: Future of Industrial Utilities",
+    panel: {
+      facilitator: { name: "Mr. Waqas Jafri", org: "FND" },
+      experts: [
+        { name: "Mr. Fahim Siddiqui", org: "FND" },
+        { name: "Mr. Syed Mustafa Ali", org: "Interloop" },
+        { name: "Mr. Munir Anjum", org: "Nishat Group" },
+        { name: "Mr. Faisal Shahzad", org: "High noon" },
+        { name: "Mr. Farooq Saeed", org: "ACS-GHE" },
+      ],
+    },
+  },
+  { time: "3:35 PM – 3:50 PM", session: "Closing Remarks & Souvenir Distribution" },
+  { time: "3:50 PM – 4:10 PM", session: "Tea", isBreak: true },
+];
+
+export type EventSpeaker = {
+  name: string;
+  /** Badge shown on the card, as on the speaker's flyer */
+  label: "Speaker" | "Panelist" | "Session Moderator";
+  role: string;
+  /** Talk title, or the roundtable for panelists */
+  topic: string;
+  image: string;
+};
+
+/** MEP Connect 2027 speakers, from their official flyers (in agenda order). */
+export const mepConnectSpeakers: EventSpeaker[] = [
+  {
+    name: "Haris Javed",
+    label: "Speaker",
+    role: "AVS | Atlas Copco",
+    topic: "Compressed Air 4.0: From Energy Losses to Smart, Sustainable & Reliable Industrial Air Systems",
+    image: "/images/speakers/haris-javed.jpg",
+  },
+  {
+    name: "Zaid Abdullah",
+    label: "Speaker",
+    role: "Spirax Sarco | Minimax Corp",
+    topic: "Beyond the Boiler: The Future of Industrial Steam Saving",
+    image: "/images/speakers/zaid-abdullah.jpg",
+  },
+  {
+    name: "Zafar Ahmed",
+    label: "Speaker",
+    role: "Director / Deputy GM, FND · Fire & Life-Safety Specialist | NFPA certified Professional",
+    topic: "Fire Prevention to Protection: Building a Zero-Incident Culture",
+    image: "/images/speakers/zafar-ahmed.jpg",
+  },
+  {
+    name: "Waqas Jafri",
+    label: "Session Moderator",
+    role: "Director & COO, FND Consulting Engineers",
+    topic: "Expert Round Table: Future of Industrial Utilities",
+    image: "/images/speakers/waqas-jafri.jpg",
+  },
+  {
+    name: "Fahim Siddiqui",
+    label: "Panelist",
+    role: "CEO, FND Consulting Engineers",
+    topic: "Expert Round Table: Future of Industrial Utilities",
+    image: "/images/speakers/fahim-siddiqui.jpg",
+  },
+  {
+    name: "Munir Anjum",
+    label: "Panelist",
+    role: "Director Power, Nishat Group",
+    topic: "Expert Round Table: Future of Industrial Utilities",
+    image: "/images/speakers/munir-anjum.jpg",
+  },
+];
 
 export const announcements = [
   `${mepConnect.title} — ${mepConnect.dateLabel}, ${mepConnect.venue} · ${mepConnect.time} · Registration ${mepConnect.fee} · Limited seats`,
@@ -110,7 +215,7 @@ export type EventItem = {
 const allEvents: EventItem[] = [
   { date: "2026-12-12", day: "12", month: "Dec", title: "Full-Day Training: HVAC Load Calculation & Duct Design", category: "Training", location: "Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: true },
   { date: "2026-12-17", day: "17", month: "Dec", title: "Webinar: Variable Refrigerant Flow Systems — Design Pitfalls", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: true },
-  { date: mepConnect.date, day: "09", month: "Jan", title: mepConnect.title, category: "Conference", location: mepConnect.venue, time: "10:30 AM onwards", upcoming: true },
+  { date: mepConnect.date, day: mepConnect.date.slice(8, 10), month: "Jan", title: mepConnect.title, category: "Conference", location: mepConnect.venue, time: "10:30 AM onwards", upcoming: true },
   { date: "2027-01-09", day: "09", month: "Jan", title: "Site Visit: Central Chiller Plant of a High-Rise Complex", category: "Site Visit", location: "Gulberg, Lahore", time: "10:00 AM – 1:00 PM", upcoming: true },
   { date: "2026-11-21", day: "21", month: "Nov", title: "Seminar: Fire Protection Codes for Commercial Buildings", category: "Seminar", location: "Avari Hotel, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
   { date: "2026-11-08", day: "08", month: "Nov", title: "Electrical Power Distribution & Protection Coordination", category: "Training", location: "Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: false },

@@ -15,6 +15,7 @@ import { absUrl, defaultDescription, pageMetadata, siteUrl } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import SeoIntro from "@/components/home/SeoIntro";
 import HomeFaq from "@/components/home/HomeFaq";
+import EventSpeakers from "@/components/EventSpeakers";
 
 /** Board section is hidden until the real member names and photos are ready. Set to true to show it again. */
 const SHOW_BOARD = false;
@@ -47,6 +48,7 @@ export default function Home() {
       <Journals />
       <NewsSlider />
       <FeaturedEvent />
+      <EventSpeakers showAgendaLink />
       <ExpertsZone />
 
       <section className="py-24">
