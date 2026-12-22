@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "How do I apply for membership?",
-    a: "Choose a membership type and fill in the application form on this page. Our team will contact you with the next steps and payment details. You can also call or WhatsApp us on +92 323 0045613, or call +92 334 6070617.",
+    a: "Choose a membership type and fill in the application form on this page. Our team will contact you with the next steps and payment details. You can also call or WhatsApp us on +92 334 6070617.",
   },
   {
     q: "Is there a student membership?",

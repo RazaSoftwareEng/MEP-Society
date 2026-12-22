@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "Where is MEP Society located?",
-    a: "MEP Society's head office is at 797, 1st Floor, Block G4, Johar Town, Lahore, Pakistan, and we are active in Karachi, Lahore, Faisalabad, Multan and Islamabad. You can call or WhatsApp us on +92 323 0045613, call +92 334 6070617, or email info@mep.org.pk.",
+    a: "MEP Society's head office is at 797, 1st Floor, Block G4, Johar Town, Lahore, Pakistan, and we are active in Karachi, Lahore, Faisalabad, Multan and Islamabad. You can call or WhatsApp us on +92 334 6070617 or email info@mep.org.pk.",
   },
   {
     q: "Does MEP Society offer HVAC and MEP trainings in Lahore?",

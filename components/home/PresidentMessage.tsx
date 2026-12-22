@@ -48,7 +48,7 @@ export default function PresidentMessage() {
             <p className="text-xs font-semibold tracking-widest text-brand-lime uppercase">Flagship Event</p>
             <h3 className="mt-2 text-xl font-bold">{flagship.title}</h3>
             <p className="mt-3 flex items-center gap-2 text-sm text-blue-100/80">
-              <CalendarDays className="h-4 w-4" /> 18–19 {flagship.month} 2027
+              <CalendarDays className="h-4 w-4" /> {Number(flagship.day)} {flagship.month} 2027
             </p>
             <p className="mt-1 flex items-center gap-2 text-sm text-blue-100/80">
               <MapPin className="h-4 w-4" /> {flagship.location}

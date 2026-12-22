@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ButtonLink, Skyline } from "../ui";
 import { site } from "@/lib/data";
 
+/** Quick link cards under the hero (History, Board, Activities). Hidden for now; set to true to show them again. */
+const SHOW_QUICK_CARDS = false;
+
 const quickCards = [
   { icon: History, title: "History", text: "Serving the MEP community since 2015", href: "/about#history" },
   { icon: Users, title: "Board & Committees", text: "Leadership and working committees", href: "/board" },
@@ -13,7 +16,7 @@ const quickCards = [
 export default function Hero() {
   return (
     <section className="relative">
-      <div className="relative overflow-hidden bg-hero pt-16 pb-40 text-white md:pt-24">
+      <div className={`relative overflow-hidden bg-hero pt-16 text-white md:pt-24 ${SHOW_QUICK_CARDS ? "pb-40" : "pb-20 md:pb-24"}`}>
         <div className="absolute inset-0 bg-grid" />
         <Skyline className="absolute inset-x-0 bottom-0 h-40 w-full text-white/[0.05]" />
 
@@ -60,6 +63,7 @@ export default function Hero() {
       </div>
 
       {/* Overlapping quick cards */}
+      {SHOW_QUICK_CARDS && (
       <div className="relative z-10 mx-auto -mt-24 grid max-w-6xl gap-5 px-4 md:grid-cols-3">
         {quickCards.map(({ icon: Icon, title, text, href }) => (
           <Link
@@ -77,6 +81,7 @@ export default function Hero() {
           </Link>
         ))}
       </div>
+      )}
     </section>
   );
 }

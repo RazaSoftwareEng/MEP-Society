@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import FloatingContact from "@/components/FloatingContact";
+import EventPopup from "@/components/EventPopup";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/data";
 import {
@@ -92,18 +93,10 @@ const organizationJsonLd = {
   logo: `${siteUrl}/icon-512.png`,
   image: `${siteUrl}${ogImage.url}`,
   email: site.email,
-  telephone: [site.phone, site.phone2],
+  telephone: site.phone,
   areaServed: [{ "@type": "Country", name: "Pakistan" }, ...site.cities.map((name) => ({ "@type": "City", name }))],
   knowsAbout: ["HVAC", "Electrical engineering", "Plumbing", "Building services", "Energy efficiency", "Solar PV"],
   contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      telephone: "+92-323-0045613",
-      email: site.email,
-      areaServed: "PK",
-      availableLanguage: ["English", "Urdu"],
-    },
     {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -133,6 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ScrollReveal />
         <FloatingContact />
+        <EventPopup />
       </body>
     </html>
   );

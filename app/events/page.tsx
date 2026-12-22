@@ -39,8 +39,8 @@ export const metadata: Metadata = pageMetadata({
   title: "MEP Events, Trainings & Seminars in Lahore",
   path: "/events",
   description:
-    "Upcoming HVAC, electrical and plumbing trainings, seminars, webinars and site visits by MEP Society in Lahore, including MEP Connect Summit 2027.",
-  keywords: ["MEP events", "HVAC training Lahore", "engineering seminars", "MEP webinars", "MEP Connect Summit 2027"],
+    "MEP Connect 2027 by MEP Society: 9 January 2027 at Faletti's Hotel, Lahore. Programme starts 10:30 AM. Registration PKR 5,000, limited seats.",
+  keywords: ["MEP events", "HVAC training Lahore", "engineering seminars", "MEP webinars", "MEP Connect 2027", "MEP Connect Lahore"],
 });
 
 export default function EventsPage() {

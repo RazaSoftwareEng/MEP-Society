@@ -8,6 +8,9 @@ import { Calendar, ChevronDown, History, Landmark, Mail, Menu, Newspaper, Phone,
 import { announcements, navItems, site } from "@/lib/data";
 import { SocialIcons } from "./ui";
 
+/** Repeat the announcements so the scrolling ticker stays full even with a single item. */
+const tickerItems = Array.from({ length: Math.ceil(6 / Math.max(1, announcements.length)) }, () => announcements).flat();
+
 const navIcons = { users: Users, landmark: Landmark, history: History, calendar: Calendar, newspaper: Newspaper };
 
 export default function Header() {
@@ -34,9 +37,6 @@ export default function Header() {
           <div className="flex items-center gap-3 sm:gap-5">
             <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-brand-lime">
               <Phone className="h-3.5 w-3.5" /> {site.phone}
-            </a>
-            <a href={site.phone2Href} className="flex items-center gap-1.5 hover:text-brand-lime">
-              <Phone className="h-3.5 w-3.5" /> {site.phone2}
             </a>
             <a href={`mailto:${site.email}`} className="hidden items-center gap-1.5 hover:text-brand-lime sm:flex">
               <Mail className="h-3.5 w-3.5" /> {site.email}
@@ -157,7 +157,7 @@ export default function Header() {
         <span className="z-10 shrink-0 bg-brand-lime px-4 py-2 font-bold text-navy-950">UPCOMING</span>
         <div className="relative min-w-0 flex-1 overflow-hidden py-2">
           <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-            {[...announcements, ...announcements].map((a, i) => (
+            {[...tickerItems, ...tickerItems].map((a, i) => (
               <span key={i} className="flex items-center gap-3">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
                 {a}

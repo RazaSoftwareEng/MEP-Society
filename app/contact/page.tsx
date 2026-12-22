@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Contact Us – Johar Town, Lahore",
   path: "/contact",
   description:
-    "Contact MEP Society in Karachi, Lahore, Faisalabad, Multan and Islamabad. Head office: 797, Block G4, Johar Town, Lahore. Call +92 323 0045613 or +92 334 6070617.",
+    "Contact MEP Society in Karachi, Lahore, Faisalabad, Multan and Islamabad. Head office: 797, Block G4, Johar Town, Lahore. Call or WhatsApp +92 334 6070617.",
   keywords: ["contact MEP Society", "MEP Society Lahore", "MEP Johar Town", "MEP Society Karachi", "MEP Society Islamabad", "MEP Society Faisalabad", "MEP Society Multan"],
 });
 
@@ -18,7 +18,6 @@ const mapQuery = encodeURIComponent("797 Block G4, Johar Town, Lahore, Pakistan"
 const info = [
   { icon: MapPin, label: "Head Office", value: site.address, href: `https://www.google.com/maps/search/?api=1&query=${mapQuery}` },
   { icon: Phone, label: "Phone", value: site.phone, href: site.phoneHref },
-  { icon: Phone, label: "Phone (Alternate)", value: site.phone2, href: site.phone2Href },
   { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: site.whatsappHref },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
 ];

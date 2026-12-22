@@ -1,22 +1,21 @@
-import { CalendarDays, MapPin, Play, Quote, Users } from "lucide-react";
+import { CalendarDays, Clock, MapPin, Phone, Play, Quote, Ticket } from "lucide-react";
+import { mepConnect } from "@/lib/data";
 import { ButtonLink, Skyline } from "../ui";
 
 export function FeaturedEvent() {
   return (
-    <section className="relative overflow-hidden bg-brand-gradient py-20 text-white">
+    <section id="mep-connect" className="relative overflow-hidden bg-brand-gradient py-20 text-white">
       <div className="absolute inset-0 bg-grid" />
       <Skyline className="absolute inset-x-0 bottom-0 h-28 w-full text-black/10" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <p className="text-sm font-semibold tracking-[0.2em] text-brand-lime uppercase">Upcoming Flagship Event</p>
-          <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">MEP Connect Summit 2027</h2>
-          <p className="mt-4 max-w-xl text-blue-50/90">
-            Two days of keynotes, technical sessions and an industry exhibition bringing together consultants,
-            contractors, manufacturers, academia and students to shape the future of building services.
-          </p>
+          <p className="text-sm font-semibold tracking-[0.2em] text-brand-lime uppercase">{mepConnect.eyebrow}</p>
+          <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">{mepConnect.title}</h2>
+          <p className="mt-4 max-w-xl text-lg text-blue-50/90">{mepConnect.tagline}.</p>
+          <p className="mt-3 text-sm font-bold tracking-[0.18em] text-brand-lime uppercase">{mepConnect.slogan}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <ButtonLink href="/events" variant="light">
-              Learn More
+            <ButtonLink href={mepConnect.registerHref} variant="light">
+              Register Now
             </ButtonLink>
             <ButtonLink href="/contact" variant="outline">
               Become an Exhibitor
@@ -25,15 +24,23 @@ export function FeaturedEvent() {
         </div>
         <div className="space-y-4">
           {[
-            { icon: CalendarDays, label: "Date", value: "18–19 February 2027" },
-            { icon: MapPin, label: "Venue", value: "Faletti's Hotel, Lahore" },
-            { icon: Users, label: "Expected", value: "2,000+ Attendees · 60+ Exhibitors" },
-          ].map(({ icon: Icon, label, value }) => (
+            { icon: CalendarDays, label: "Date", value: mepConnect.dateLabel },
+            { icon: MapPin, label: "Venue", value: mepConnect.venue },
+            { icon: Clock, label: "Time", value: mepConnect.time },
+            { icon: Ticket, label: "Registration Fee · Limited Seats", value: mepConnect.fee },
+            { icon: Phone, label: "Registration & Info", value: mepConnect.phone, href: mepConnect.phoneHref },
+          ].map(({ icon: Icon, label, value, href }) => (
             <div key={label} className="flex items-center gap-4 rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur">
               <Icon className="h-8 w-8 shrink-0 text-brand-lime" />
               <div>
                 <p className="text-xs tracking-wider text-blue-50/70 uppercase">{label}</p>
-                <p className="font-semibold">{value}</p>
+                {href ? (
+                  <a href={href} className="font-semibold hover:text-brand-lime">
+                    {value}
+                  </a>
+                ) : (
+                  <p className="font-semibold">{value}</p>
+                )}
               </div>
             </div>
           ))}

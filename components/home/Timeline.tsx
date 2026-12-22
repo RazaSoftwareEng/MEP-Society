@@ -1,7 +1,11 @@
 import { milestones } from "@/lib/data";
 import { Skyline } from "../ui";
 
+/** "Our Journey" timeline (homepage and About page). Hidden for now; set to true to show it again. */
+const SHOW_TIMELINE = false;
+
 export default function Timeline() {
+  if (!SHOW_TIMELINE) return null;
   return (
     <section id="history" className="relative overflow-hidden bg-hero py-20 text-white">
       <div className="absolute inset-0 bg-grid" />

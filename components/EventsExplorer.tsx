@@ -4,7 +4,9 @@ import { useState } from "react";
 import { Clock, MapPin } from "lucide-react";
 import { events, type EventCategory } from "@/lib/data";
 
-const tabs: ("All" | EventCategory)[] = ["All", "Seminar", "Training", "Webinar", "Site Visit", "Conference"];
+const categories: EventCategory[] = ["Seminar", "Training", "Webinar", "Site Visit", "Conference"];
+/** Only offer filter tabs for categories that actually have events. */
+const tabs: ("All" | EventCategory)[] = ["All", ...categories.filter((c) => events.some((e) => e.category === c))];
 
 const badge: Record<EventCategory, string> = {
   Seminar: "bg-blue-50 text-brand-blue",
@@ -20,6 +22,7 @@ export default function EventsExplorer({ limit }: { limit?: number }) {
 
   return (
     <div>
+      {tabs.length > 2 && (
       <div className="mb-10 flex flex-wrap justify-center gap-2">
         {tabs.map((t) => (
           <button
@@ -33,6 +36,7 @@ export default function EventsExplorer({ limit }: { limit?: number }) {
           </button>
         ))}
       </div>
+      )}
 
       {filtered.length === 0 ? (
         <p className="text-center text-slate-500">No events in this category yet — check back soon.</p>

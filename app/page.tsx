@@ -4,7 +4,6 @@ import Timeline from "@/components/home/Timeline";
 import Journals from "@/components/home/Journals";
 import NewsSlider from "@/components/home/NewsSlider";
 import { ExpertsZone, FeaturedEvent } from "@/components/home/FeaturedEvent";
-import EventsExplorer from "@/components/EventsExplorer";
 import NewsCard from "@/components/NewsCard";
 import BoardGrid from "@/components/BoardGrid";
 import { ButtonLink, SectionHeading } from "@/components/ui";
@@ -49,20 +48,6 @@ export default function Home() {
       <NewsSlider />
       <FeaturedEvent />
       <ExpertsZone />
-
-      <section className="bg-slate-50 py-24">
-        <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading
-            eyebrow="Society's Activities"
-            title="Recent & Upcoming Events"
-            subtitle="Seminars, hands-on trainings, webinars and site visits for MEP professionals and students."
-          />
-          <EventsExplorer limit={8} />
-          <div className="mt-12 text-center">
-            <ButtonLink href="/events">View All Events & Activities</ButtonLink>
-          </div>
-        </div>
-      </section>
 
       <section className="py-24">
         <div className="mx-auto max-w-7xl px-4">

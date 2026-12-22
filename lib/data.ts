@@ -5,14 +5,11 @@ export const site = {
   name: "MEP Society",
   tagline: "Forum for Professional Development and Networking",
   pillars: ["Connect", "Transition", "Sustain"],
-  phone: "+92 323 0045613",
-  phoneHref: "tel:+923230045613",
-  /** Second contact number */
-  phone2: "+92 334 6070617",
-  phone2Href: "tel:+923346070617",
+  phone: "+92 334 6070617",
+  phoneHref: "tel:+923346070617",
   /** WhatsApp number (country code, no +) that receives form submissions */
-  whatsappNumber: "923230045613",
-  whatsappHref: "https://wa.me/923230045613?text=Hello%20MEP%20Society%2C%20I%20would%20like%20to%20know%20more.",
+  whatsappNumber: "923346070617",
+  whatsappHref: "https://wa.me/923346070617?text=Hello%20MEP%20Society%2C%20I%20would%20like%20to%20know%20more.",
   email: "info@mep.org.pk",
   address: "797, 1st Floor, Block G4, Johar Town, Lahore",
   /** Cities where MEP Society is active */
@@ -52,11 +49,28 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+/** MEP Connect 2027: single source for the popup, homepage section, events list and ticker. */
+export const mepConnect = {
+  title: "MEP Connect 2027",
+  eyebrow: "Flagship Industry Event | Pakistan",
+  tagline: "One platform for consultants, solution providers and industrial intelligentsia",
+  slogan: "Connecting Minds, Powering the Future",
+  /** ISO date, used for structured data and to stop the popup after the event */
+  date: "2027-01-09",
+  dateLabel: "9 January 2027",
+  venue: "Faletti's Hotel, Lahore",
+  time: "Programme starts 10:30 AM",
+  fee: "PKR 5,000",
+  phone: site.phone,
+  phoneHref: site.phoneHref,
+  flyer: "/images/mep-connect-2027.jpg",
+  registerHref: `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
+    "Hello MEP Society, I would like to register for MEP Connect 2027 (9 January 2027, Faletti's Hotel, Lahore).",
+  )}`,
+};
+
 export const announcements = [
-  "UPCOMING: MEP Connect Summit 2027 — 18–19 February 2027, Faletti's Hotel Lahore",
-  "Full-Day Training: HVAC Load Calculation & Duct Design — 12 December 2026",
-  "Membership renewals for 2027 are now open",
-  "Call for papers: MEP Journal Issue 09 — submissions close 15 January 2027",
+  `${mepConnect.title} — ${mepConnect.dateLabel}, ${mepConnect.venue} · ${mepConnect.time} · Registration ${mepConnect.fee} · Limited seats`,
 ];
 
 export const milestones = [
@@ -76,6 +90,9 @@ export type EventCategory = "Seminar" | "Training" | "Webinar" | "Site Visit" | 
  */
 export const eventsAreConfirmed = false;
 
+/** Show only the flagship MEP Connect event on the site. Set to false to list every event again. */
+const SHOW_ONLY_MEP_CONNECT = true;
+
 export type EventItem = {
   /** ISO start date, used for structured data */
   date: string;
@@ -90,16 +107,20 @@ export type EventItem = {
   upcoming: boolean;
 };
 
-export const events: EventItem[] = [
+const allEvents: EventItem[] = [
   { date: "2026-12-12", day: "12", month: "Dec", title: "Full-Day Training: HVAC Load Calculation & Duct Design", category: "Training", location: "Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: true },
   { date: "2026-12-17", day: "17", month: "Dec", title: "Webinar: Variable Refrigerant Flow Systems — Design Pitfalls", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: true },
+  { date: mepConnect.date, day: "09", month: "Jan", title: mepConnect.title, category: "Conference", location: mepConnect.venue, time: "10:30 AM onwards", upcoming: true },
   { date: "2027-01-09", day: "09", month: "Jan", title: "Site Visit: Central Chiller Plant of a High-Rise Complex", category: "Site Visit", location: "Gulberg, Lahore", time: "10:00 AM – 1:00 PM", upcoming: true },
-  { date: "2027-02-18", day: "18", month: "Feb", endDate: "2027-02-19", title: "MEP Connect Summit 2027", category: "Conference", location: "Faletti's Hotel, Lahore", time: "Two days", upcoming: true },
   { date: "2026-11-21", day: "21", month: "Nov", title: "Seminar: Fire Protection Codes for Commercial Buildings", category: "Seminar", location: "Avari Hotel, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
   { date: "2026-11-08", day: "08", month: "Nov", title: "Electrical Power Distribution & Protection Coordination", category: "Training", location: "Johar Town, Lahore", time: "9:00 AM – 5:00 PM", upcoming: false },
   { date: "2026-10-25", day: "25", month: "Oct", title: "Webinar: Solar PV Integration in Building Services", category: "Webinar", location: "Online (Zoom)", time: "7:00 PM – 8:30 PM", upcoming: false },
   { date: "2026-10-11", day: "11", month: "Oct", title: "Seminar: Plumbing Design for Water Efficiency", category: "Seminar", location: "Pearl Continental, Lahore", time: "6:00 PM – 9:00 PM", upcoming: false },
 ];
+
+export const events: EventItem[] = SHOW_ONLY_MEP_CONNECT
+  ? allEvents.filter((e) => e.title.startsWith("MEP Connect"))
+  : allEvents;
 
 export type NewsItem = { tag: string; title: string; excerpt: string; date: string; accent: "blue" | "teal" | "green" };
 
