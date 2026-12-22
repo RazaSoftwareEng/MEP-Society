@@ -72,7 +72,7 @@ export default function Header() {
               <div key={item.label} className="group relative">
                 <Link
                   href={item.href}
-                  className={`flex items-center gap-1 rounded-md px-4 py-2 text-sm font-medium transition ${
+                  className={`flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition xl:px-4 ${
                     isActive(item.href) ? "text-brand-blue" : "text-navy-900 hover:text-brand-blue"
                   }`}
                 >
@@ -80,7 +80,7 @@ export default function Header() {
                   {item.children && <ChevronDown className="h-4 w-4 transition group-hover:rotate-180" />}
                 </Link>
                 {isActive(item.href) && (
-                  <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-brand-gradient" />
+                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand-gradient xl:inset-x-4" />
                 )}
                 {item.children && (
                   <div className="invisible absolute top-full left-0 w-80 translate-y-2 pt-3 opacity-0 transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
@@ -113,7 +113,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               href="/membership"
-              className="hidden rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:brightness-110 sm:inline-block"
+              className="hidden rounded-full bg-brand-gradient px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-md hover:brightness-110 sm:inline-block"
             >
               Become a Member
             </Link>

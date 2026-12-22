@@ -9,6 +9,7 @@ const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Board of Governors", href: "/board" },
   { label: "Events & Activities", href: "/events" },
+  { label: "Speakers", href: "/speakers" },
   { label: "News & Updates", href: "/news" },
   { label: "Blog", href: "/blog" },
   { label: "Membership", href: "/membership" },

@@ -44,6 +44,7 @@ export const navItems: NavItem[] = [
       { label: "News & Updates", href: "/news", desc: "Latest announcements and press", icon: "newspaper" },
     ],
   },
+  { label: "Speakers", href: "/speakers" },
   { label: "Membership", href: "/membership" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },

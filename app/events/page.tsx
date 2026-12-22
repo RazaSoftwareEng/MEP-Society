@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import EventsExplorer from "@/components/EventsExplorer";
-import EventSpeakers from "@/components/EventSpeakers";
 import EventAgenda from "@/components/EventAgenda";
 import { FeaturedEvent } from "@/components/home/FeaturedEvent";
 import JsonLd from "@/components/JsonLd";
@@ -51,7 +50,6 @@ export default function EventsPage() {
       {eventsAreConfirmed && <JsonLd data={eventsJsonLd} />}
       <PageHeader title="Events & Activities" crumb="Events" path="/events" />
       <FeaturedEvent />
-      <EventSpeakers />
       <EventAgenda />
       {/* The calendar only adds something when there is more than one event to list */}
       {events.length > 1 && (

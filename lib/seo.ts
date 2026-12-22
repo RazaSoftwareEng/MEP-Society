@@ -53,6 +53,7 @@ export const routes: { path: string; priority: number; changeFrequency: "daily" 
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/events", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/speakers", priority: 0.8, changeFrequency: "weekly" },
   { path: "/news", priority: 0.8, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/board", priority: 0.6, changeFrequency: "yearly" },
