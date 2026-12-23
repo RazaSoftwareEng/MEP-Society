@@ -121,50 +121,44 @@ export const mepConnectAgenda: AgendaItem[] = [
 
 export type EventSpeaker = {
   name: string;
-  /** Badge shown on the card, as on the speaker's flyer */
-  label: "Speaker" | "Panelist" | "Session Moderator";
+  /** Badge shown on the card */
+  label: "Keynote Speaker" | "Speaker" | "Panelist" | "Session Moderator";
   role: string;
   /** Talk title, or the roundtable for panelists */
   topic: string;
-  image: string;
+  /** Official flyer; leave out until it is available and an initials card is shown instead */
+  image?: string;
+  /** Row on the Speakers page: 1 = top (featured), 2 = second row, 3 = third row */
+  tier: 1 | 2 | 3;
 };
 
-/** MEP Connect 2027 speakers, from their official flyers (in agenda order). */
+/** MEP Connect 2027 speakers. Order within each row follows this list. */
 export const mepConnectSpeakers: EventSpeaker[] = [
+  // Row 1
   {
-    name: "Haris Javed",
-    label: "Speaker",
-    role: "AVS | Atlas Copco",
-    topic: "Compressed Air 4.0: From Energy Losses to Smart, Sustainable & Reliable Industrial Air Systems",
-    image: "/images/speakers/haris-javed.jpg",
+    name: "Fahim Siddiqui",
+    label: "Keynote Speaker",
+    role: "CEO, FND Consulting Engineers",
+    topic: "Keynote Speech · Panelist, Expert Round Table: Future of Industrial Utilities",
+    image: "/images/speakers/fahim-siddiqui.jpg",
+    tier: 1,
   },
-  {
-    name: "Zaid Abdullah",
-    label: "Speaker",
-    role: "Spirax Sarco | Minimax Corp",
-    topic: "Beyond the Boiler: The Future of Industrial Steam Saving",
-    image: "/images/speakers/zaid-abdullah.jpg",
-  },
-  {
-    name: "Zafar Ahmed",
-    label: "Speaker",
-    role: "Director / Deputy GM, FND · Fire & Life-Safety Specialist | NFPA certified Professional",
-    topic: "Fire Prevention to Protection: Building a Zero-Incident Culture",
-    image: "/images/speakers/zafar-ahmed.jpg",
-  },
+  // Row 2
   {
     name: "Waqas Jafri",
     label: "Session Moderator",
     role: "Director & COO, FND Consulting Engineers",
     topic: "Expert Round Table: Future of Industrial Utilities",
     image: "/images/speakers/waqas-jafri.jpg",
+    tier: 2,
   },
   {
-    name: "Fahim Siddiqui",
-    label: "Panelist",
-    role: "CEO, FND Consulting Engineers",
-    topic: "Expert Round Table: Future of Industrial Utilities",
-    image: "/images/speakers/fahim-siddiqui.jpg",
+    name: "Tahir Raza",
+    label: "Speaker",
+    role: "Director – North, FND Consulting",
+    topic: "From Energy Management to Energy Transformation",
+    image: "/images/speakers/tahir-raza.jpg",
+    tier: 2,
   },
   {
     name: "Munir Anjum",
@@ -172,6 +166,39 @@ export const mepConnectSpeakers: EventSpeaker[] = [
     role: "Director Power, Nishat Group",
     topic: "Expert Round Table: Future of Industrial Utilities",
     image: "/images/speakers/munir-anjum.jpg",
+    tier: 2,
+  },
+  {
+    name: "Syed Mustafa Ali",
+    label: "Panelist",
+    role: "Interloop",
+    topic: "Expert Round Table: Future of Industrial Utilities",
+    tier: 2,
+  },
+  {
+    name: "Zafar Ahmed",
+    label: "Speaker",
+    role: "Director / Deputy GM, FND · Fire & Life-Safety Specialist | NFPA certified Professional",
+    topic: "Fire Prevention to Protection: Building a Zero-Incident Culture",
+    image: "/images/speakers/zafar-ahmed.jpg",
+    tier: 2,
+  },
+  // Row 3
+  {
+    name: "Haris Javed",
+    label: "Speaker",
+    role: "AVS | Atlas Copco",
+    topic: "Compressed Air 4.0: From Energy Losses to Smart, Sustainable & Reliable Industrial Air Systems",
+    image: "/images/speakers/haris-javed.jpg",
+    tier: 3,
+  },
+  {
+    name: "Zaid Abdullah",
+    label: "Speaker",
+    role: "Spirax Sarco | Minimax Corp",
+    topic: "Beyond the Boiler: The Future of Industrial Steam Saving",
+    image: "/images/speakers/zaid-abdullah.jpg",
+    tier: 3,
   },
 ];
 
